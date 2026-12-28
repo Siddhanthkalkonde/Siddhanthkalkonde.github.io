@@ -741,52 +741,6 @@
 
   renderIcons();
 
-  // ---- Lightbox ----
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImage = document.getElementById('lightboxImage');
-
-  // Attach click listeners to all images with data-lightbox
-  document.querySelectorAll('img[data-lightbox]').forEach(img => {
-    img.addEventListener('click', () => {
-      const src = img.getAttribute('data-lightbox');
-      if (src) openLightbox(src);
-    });
-    img.style.cursor = 'pointer';
-  });
-
-  window.openLightbox = function (src) {
-    if (!src || !lightbox || !lightboxImage) return;
-    lightboxImage.src = src;
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  };
-
-  window.closeLightbox = function () {
-    if (!lightbox) return;
-    lightbox.classList.remove('open');
-    if (lightboxImage) lightboxImage.src = '';
-    document.body.style.overflow = '';
-  };
-
-  // Lightbox close button
-  const lightboxClose = document.querySelector('.lightbox-close');
-  if (lightboxClose) {
-    lightboxClose.addEventListener('click', closeLightbox);
-  }
-
-  // Lightbox backdrop click
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-      closeLightbox();
-    }
-  });
-
   // ---- Smooth scroll for anchor links ----
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
