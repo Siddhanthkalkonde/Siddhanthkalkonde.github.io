@@ -11,6 +11,10 @@
   const asciiCanvas = document.getElementById('ascii-bg');
   let width, height, cols, rows, chars, mouseX = -1000, mouseY = -1000;
   let clickX = -1000, clickY = -1000, clickTime = 0;
+  let isHovering = false;
+  let currentRadius = 50;
+  const targetRadiusIdle = 50;
+  const targetRadiusHover = 110;
 
   const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
   const fontSize = 14;
@@ -37,11 +41,22 @@
     }
   }
 
+  // Track hover state over interactive elements
+  function updateHoverState(e) {
+    const target = e.target.closest('a, button, .project-card, .btn, .filter-btn, .social-link, .work-card, .interest-card, .nav-links a');
+    const shouldHover = !!target;
+    if (shouldHover !== isHovering) {
+      isHovering = shouldHover;
+    }
+  }
+
   window.addEventListener('resize', resizeAscii);
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
   });
+  window.addEventListener('mouseover', updateHoverState, true);
+  window.addEventListener('mouseout', updateHoverState, true);
   window.addEventListener('click', (e) => {
     clickX = e.clientX;
     clickY = e.clientY;
@@ -72,6 +87,10 @@
     ctx.font = fontSize + 'px monospace';
     const time = Date.now() * 0.001;
 
+    // Smoothly interpolate radius toward target
+    const targetRadius = isHovering ? targetRadiusHover : targetRadiusIdle;
+    currentRadius += (targetRadius - currentRadius) * 0.1;
+
     chars.forEach(ch => {
       // slow wave drift
       const wave = Math.sin(time * 0.5 + ch.offset) * 6;
@@ -91,19 +110,29 @@
       const rdist = Math.sqrt(rdx * rdx + rdy * rdy);
       const rippleActive = ripple < 800 && rdist < ripple * 0.9 + 100;
 
+      // hollow circle around cursor
+      const onCircle = Math.abs(dist - currentRadius) < fontSize * 1.2;
+
       let brightness = ch.brightness;
       let char = ch.base;
+      let color = '#666666';
 
       if (rippleActive) {
         brightness = 0.3 + 0.7 * (1 - ripple / 800);
         char = charSet[Math.floor(Math.random() * charSet.length)];
+        color = '#ffffff';
+      } else if (onCircle) {
+        brightness = 0.8 + 0.2 * Math.sin(time * 3);
+        char = charSet[Math.floor(Math.random() * charSet.length)];
+        color = '#ffffff';
       } else if (nearCursor) {
         brightness = 0.6 + 0.4 * (1 - dist / 160);
         char = dist < 80 ? charSet[Math.floor(Math.random() * charSet.length)] : ch.base;
+        color = '#ffffff';
       }
 
       ctx.globalAlpha = Math.min(1, brightness);
-      ctx.fillStyle = nearCursor || rippleActive ? '#ffffff' : '#666666';
+      ctx.fillStyle = color;
       ctx.fillText(char, drawX, drawY);
     });
 
