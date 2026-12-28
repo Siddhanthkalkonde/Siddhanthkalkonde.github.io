@@ -1,151 +1,136 @@
 /* ==========================================================================
    Siddhanth Kalkonde — Interactive Portfolio JS
-   Cursor, charts, scroll reveal, project modal, counters, contact form
    ========================================================================== */
 
 (function () {
   'use strict';
 
   // ---- ASCII Background ----
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const asciiCanvas = document.getElementById('ascii-bg');
-  let width, height, cols, rows, chars, mouseX = -1000, mouseY = -1000;
-  let clickX = -1000, clickY = -1000, clickTime = 0;
-  let isHovering = false;
-  let currentRadius = 50;
-  const targetRadiusIdle = 50;
-  const targetRadiusHover = 110;
+  try {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const asciiCanvas = document.getElementById('ascii-bg');
+    let width, height, cols, rows, chars, mouseX = -1000, mouseY = -1000;
+    let clickX = -1000, clickY = -1000, clickTime = 0;
+    let isHovering = false;
+    let currentRadius = 50;
+    const targetRadiusIdle = 50;
+    const targetRadiusHover = 110;
 
-  const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
-  const fontSize = 14;
+    const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+    const fontSize = 14;
 
-  function resizeAscii() {
-    if (!asciiCanvas) return;
-    width = asciiCanvas.width = window.innerWidth;
-    height = asciiCanvas.height = window.innerHeight;
-    cols = Math.floor(width / fontSize);
-    rows = Math.floor(height / fontSize);
-    chars = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        chars.push({
-          x: c * fontSize + fontSize / 2,
-          y: r * fontSize + fontSize / 2,
-          base: charSet[Math.floor(Math.random() * charSet.length)],
-          cur: charSet[Math.floor(Math.random() * charSet.length)],
-          offset: Math.random() * Math.PI * 2,
-          drift: 0.4 + Math.random() * 0.6,
-          brightness: 0.2 + Math.random() * 0.3
-        });
+    function resizeAscii() {
+      if (!asciiCanvas) return;
+      width = asciiCanvas.width = window.innerWidth;
+      height = asciiCanvas.height = window.innerHeight;
+      cols = Math.floor(width / fontSize);
+      rows = Math.floor(height / fontSize);
+      chars = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          chars.push({
+            x: c * fontSize + fontSize / 2,
+            y: r * fontSize + fontSize / 2,
+            base: charSet[Math.floor(Math.random() * charSet.length)],
+            offset: Math.random() * Math.PI * 2,
+            brightness: 0.2 + Math.random() * 0.3
+          });
+        }
       }
     }
-  }
 
-  // Track hover state over interactive elements
-  function updateHoverState(e) {
-    const target = e.target.closest('a, button, .project-card, .btn, .filter-btn, .social-link, .work-card, .interest-card, .nav-links a');
-    const shouldHover = !!target;
-    if (shouldHover !== isHovering) {
-      isHovering = shouldHover;
+    function updateHoverState(e) {
+      const target = e.target.closest('a, button, .project-card, .btn, .filter-btn, .social-link, .work-card, .interest-card, .nav-links a');
+      isHovering = !!target;
     }
-  }
 
-  window.addEventListener('resize', resizeAscii);
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-  window.addEventListener('mouseover', updateHoverState, true);
-  window.addEventListener('mouseout', updateHoverState, true);
-  window.addEventListener('click', (e) => {
-    clickX = e.clientX;
-    clickY = e.clientY;
-    clickTime = Date.now();
-  });
+    if (asciiCanvas) {
+      window.addEventListener('resize', resizeAscii);
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      window.addEventListener('mouseover', updateHoverState, true);
+      window.addEventListener('mouseout', updateHoverState, true);
+      window.addEventListener('click', (e) => {
+        clickX = e.clientX;
+        clickY = e.clientY;
+        clickTime = Date.now();
+      });
 
-  function drawAscii() {
-    if (!asciiCanvas) return;
-    if (reducedMotion) {
-      if (!reducedMotion) return;
-      // static draw once
-      if (asciiCanvas && !window.__asciiStaticDrawn) {
+      resizeAscii();
+
+      function drawAscii() {
+        if (!asciiCanvas) return;
+        if (reducedMotion) {
+          const ctx = asciiCanvas.getContext('2d');
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = '#333333';
+          ctx.font = fontSize + 'px monospace';
+          chars.forEach(ch => {
+            ctx.globalAlpha = ch.brightness;
+            ctx.fillText(ch.base, ch.x, ch.y);
+          });
+          return;
+        }
         const ctx = asciiCanvas.getContext('2d');
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = '#333333';
         ctx.font = fontSize + 'px monospace';
-        if (chars.length === 0) resizeAscii();
+        const time = Date.now() * 0.001;
+
+        const targetRadius = isHovering ? targetRadiusHover : targetRadiusIdle;
+        currentRadius += (targetRadius - currentRadius) * 0.1;
+
         chars.forEach(ch => {
-          ctx.globalAlpha = ch.brightness;
-          ctx.fillText(ch.base, ch.x, ch.y);
+          const wave = Math.sin(time * 0.5 + ch.offset) * 6;
+          const drawX = ch.x + wave;
+          const drawY = ch.y + Math.cos(time * 0.3 + ch.offset) * 3;
+
+          const dx = mouseX - drawX;
+          const dy = mouseY - drawY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          const ripple = Date.now() - clickTime;
+          const rdx = clickX - drawX;
+          const rdy = clickY - drawY;
+          const rdist = Math.sqrt(rdx * rdx + rdy * rdy);
+          const rippleActive = ripple < 800 && rdist < ripple * 0.9 + 100;
+
+          const onCircle = Math.abs(dist - currentRadius) < fontSize * 1.2;
+
+          let brightness = ch.brightness;
+          let char = ch.base;
+          let color = '#666666';
+
+          if (rippleActive) {
+            brightness = 0.3 + 0.7 * (1 - ripple / 800);
+            char = charSet[Math.floor(Math.random() * charSet.length)];
+            color = '#ffffff';
+          } else if (onCircle) {
+            brightness = 0.8 + 0.2 * Math.sin(time * 3);
+            char = charSet[Math.floor(Math.random() * charSet.length)];
+            color = '#ffffff';
+          } else if (dist < 160) {
+            brightness = 0.6 + 0.4 * (1 - dist / 160);
+            char = dist < 80 ? charSet[Math.floor(Math.random() * charSet.length)] : ch.base;
+            color = '#ffffff';
+          }
+
+          ctx.globalAlpha = Math.min(1, brightness);
+          ctx.fillStyle = color;
+          ctx.fillText(char, drawX, drawY);
         });
-        window.__asciiStaticDrawn = true;
+
+        requestAnimationFrame(drawAscii);
       }
-      return;
+
+      drawAscii();
     }
-    const ctx = asciiCanvas.getContext('2d');
-    ctx.clearRect(0, 0, width, height);
-    ctx.font = fontSize + 'px monospace';
-    const time = Date.now() * 0.001;
-
-    // Smoothly interpolate radius toward target
-    const targetRadius = isHovering ? targetRadiusHover : targetRadiusIdle;
-    currentRadius += (targetRadius - currentRadius) * 0.1;
-
-    chars.forEach(ch => {
-      // slow wave drift
-      const wave = Math.sin(time * 0.5 + ch.offset) * 6;
-      const drawX = ch.x + wave;
-      const drawY = ch.y + Math.cos(time * 0.3 + ch.offset) * 3;
-
-      // cursor proximity
-      const dx = mouseX - drawX;
-      const dy = mouseY - drawY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const nearCursor = dist < 160;
-
-      // click ripple
-      const ripple = Date.now() - clickTime;
-      const rdx = clickX - drawX;
-      const rdy = clickY - drawY;
-      const rdist = Math.sqrt(rdx * rdx + rdy * rdy);
-      const rippleActive = ripple < 800 && rdist < ripple * 0.9 + 100;
-
-      // hollow circle around cursor
-      const onCircle = Math.abs(dist - currentRadius) < fontSize * 1.2;
-
-      let brightness = ch.brightness;
-      let char = ch.base;
-      let color = '#666666';
-
-      if (rippleActive) {
-        brightness = 0.3 + 0.7 * (1 - ripple / 800);
-        char = charSet[Math.floor(Math.random() * charSet.length)];
-        color = '#ffffff';
-      } else if (onCircle) {
-        brightness = 0.8 + 0.2 * Math.sin(time * 3);
-        char = charSet[Math.floor(Math.random() * charSet.length)];
-        color = '#ffffff';
-      } else if (nearCursor) {
-        brightness = 0.6 + 0.4 * (1 - dist / 160);
-        char = dist < 80 ? charSet[Math.floor(Math.random() * charSet.length)] : ch.base;
-        color = '#ffffff';
-      }
-
-      ctx.globalAlpha = Math.min(1, brightness);
-      ctx.fillStyle = color;
-      ctx.fillText(char, drawX, drawY);
-    });
-
-    requestAnimationFrame(drawAscii);
+  } catch (e) {
+    console.error('ASCII background error:', e);
   }
 
-  resizeAscii();
-  if (!reducedMotion) {
-    drawAscii();
-  } else {
-    drawAscii();
-  }
-
+  // ---- Navigation ----
   const nav = document.getElementById('nav');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
@@ -163,7 +148,6 @@
       const isOpen = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', isOpen);
     });
-
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -179,7 +163,6 @@
   function setActiveNav() {
     let current = '';
     const scrollY = window.pageYOffset;
-
     sections.forEach((section) => {
       const sectionTop = section.offsetTop - 140;
       const sectionHeight = section.offsetHeight;
@@ -187,7 +170,6 @@
         current = section.getAttribute('id');
       }
     });
-
     navItems.forEach((item) => {
       item.classList.remove('active');
       if (item.getAttribute('href') === `#${current}`) {
@@ -202,7 +184,6 @@
   // ---- Counters ----
   function initCounters() {
     const counters = document.querySelectorAll('.stat-number');
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -222,15 +203,12 @@
         }
       });
     }, { threshold: 0.5 });
-
     counters.forEach((c) => observer.observe(c));
   }
-
   initCounters();
 
   // ---- Scroll Reveal ----
   const revealElements = document.querySelectorAll('.reveal');
-
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -242,10 +220,9 @@
     },
     { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
   );
-
   revealElements.forEach((el) => revealObserver.observe(el));
 
-  // Interest progress bars animate when visible
+  // Interest progress bars
   const progressObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -254,9 +231,7 @@
           if (bar) {
             const width = bar.style.width;
             bar.style.width = '0%';
-            setTimeout(() => {
-              bar.style.width = width;
-            }, 100);
+            setTimeout(() => { bar.style.width = width; }, 100);
           }
           progressObserver.unobserve(entry.target);
         }
@@ -264,7 +239,6 @@
     },
     { threshold: 0.3 }
   );
-
   document.querySelectorAll('.interest-card').forEach((card) =>
     progressObserver.observe(card)
   );
@@ -276,14 +250,11 @@
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
-
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-
       projectCards.forEach((card) => {
         const categories = card.getAttribute('data-category');
         const show = filter === 'all' || categories.includes(filter);
-
         if (show) {
           card.style.display = 'flex';
           card.classList.remove('active');
@@ -453,8 +424,6 @@
         'Rapid prototyping platform'
       ]
     },
-
-    // Project 7: Custom CM5 Carrier
     7: {
       title: 'Custom Raspberry Pi CM5 Carrier Board',
       category: 'PCB Design · Embedded · IoT',
@@ -480,8 +449,6 @@
         'DFM-optimized PCB layout'
       ]
     },
-
-    // Project 8: TSAL System for F1 Cars
     8: {
       title: 'TSAL System for F1 Cars',
       category: 'Automotive · Embedded · Aerospace',
@@ -507,8 +474,6 @@
         'EV tractive system safety compliance'
       ]
     },
-
-    // Project 9: Custom NFC Cards
     9: {
       title: 'Custom NFC Cards',
       category: 'Embedded · IoT · PCB Design',
@@ -534,8 +499,6 @@
         'Compact card form factor'
       ]
     },
-
-    // Project 10: FOC Sensors
     10: {
       title: 'FOC Sensors for Motor Control',
       category: 'Embedded · Motor Control',
@@ -561,8 +524,6 @@
         'Smooth, efficient motor operation'
       ]
     },
-
-    // Project 11: Custom ESCs
     11: {
       title: 'Custom Electronic Speed Controllers (ESCs)',
       category: 'Embedded · Power Electronics · Motor Control',
@@ -588,8 +549,6 @@
         'Telemetry feedback system'
       ]
     },
-
-    // Project 12: Custom Motor Drivers
     12: {
       title: 'Custom Motor Driver Boards',
       category: 'Embedded · Power Electronics',
@@ -620,11 +579,10 @@
   // ---- Project Modal ----
   const modalOverlay = document.getElementById('projectModal');
   const modalContent = document.getElementById('modalContent');
-  const modalClose = document.querySelector('.modal-close');
 
   window.openProjectModal = function (id) {
     const p = projectData[id];
-    if (!p) return;
+    if (!p || !modalOverlay || !modalContent) return;
 
     const techBadges = p.tech.map(t => `<span>${t}</span>`).join('');
     const detailsItems = p.details.map(d => `
@@ -638,7 +596,7 @@
           <div id="modalImgWrap" style="position:relative;width:100%;height:200px;overflow:hidden;border-radius:var(--radius);background:var(--surface-elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">
             <img id="modalImg" src="" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.modal-img-fallback').style.display='flex';" />
             <div class="modal-img-fallback" style="display:none;color:var(--text-muted);font-size:48px;">
-              <i data-feather="code"></i>
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
             </div>
           </div>
           <span class="project-badge ${p.statusClass}" style="position:absolute;top:12px;left:12px;z-index:10;">${p.status}</span>
@@ -651,8 +609,8 @@
           </div>
         </div>
       </div>
-      <p style="color:var(--text-dim);line-height:1.8;margin-bottom:28px;">${p.description}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+      <p style="color:var(--text-dim);line-height:1.8;margin-bottom:24px;">${p.description}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
         <div class="detail-group">
           <h4 style="font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--accent);">Key Details</h4>
           <ul>${detailsItems}</ul>
@@ -668,24 +626,33 @@
       </div>
     `;
 
-    renderIcons();
+    const modalImg = document.getElementById('modalImg');
+    if (modalImg && p.imageId) {
+      const src = document.getElementById(p.imageId)?.src || '';
+      if (src) modalImg.src = src;
+    }
+
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
 
   window.closeProjectModal = function () {
-    modalOverlay.classList.remove('open');
-    document.body.style.overflow = '';
+    if (modalOverlay) {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
   };
 
-  modalClose.addEventListener('click', closeProjectModal);
-  modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) closeProjectModal();
-  });
+  if (modalOverlay) {
+    const modalClose = modalOverlay.querySelector('.modal-close');
+    if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeProjectModal();
+    });
+  }
 
-  // Close modal on Escape key
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+    if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('open')) {
       closeProjectModal();
     }
   });
@@ -697,23 +664,18 @@
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const btn = contactForm.querySelector('button[type="submit"]');
       const formAction = contactForm.getAttribute('action');
       const originalText = btn.textContent;
-
       btn.textContent = 'Sending…';
       btn.disabled = true;
-
       const formData = new FormData(contactForm);
-
       try {
         const response = await fetch(formAction, {
           method: 'POST',
           body: formData,
           headers: { 'Accept': 'application/json' }
         });
-
         if (response.ok) {
           contactForm.style.display = 'none';
           formSuccess.style.display = 'block';
@@ -726,166 +688,6 @@
           btn.textContent = originalText;
           btn.disabled = false;
         }, 2000);
-      }
-    });
-  }
-
-  // ---- Charts ----
-  // Work Areas Pie Chart
-  const pieCtx = document.getElementById('workPieChart');
-  if (pieCtx) {
-    new Chart(pieCtx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Embedded Systems', 'Robotics', 'PCB Design', 'Machine Learning', 'Firmware & IoT'],
-        datasets: [{
-          data: [35, 25, 20, 12, 8],
-          backgroundColor: ['#333333', '#555555', '#777777', '#999999', '#bbbbbb'],
-          borderWidth: 0,
-          hoverOffset: 20,
-          cutout: '75%'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
-            }
-          }
-        },
-        animation: {
-          animateRotate: true,
-          animateScale: true,
-          duration: 1500
-        }
-      }
-    });
-  }
-
-  // Interests Bar Chart
-  const barCtx = document.getElementById('interestBarChart');
-  if (barCtx) {
-    new Chart(barCtx, {
-      type: 'bar',
-      data: {
-        labels: ['Autonomous Nav', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
-        datasets: [{
-          label: 'Interest Level',
-          data: [90, 85, 80, 75],
-          backgroundColor: ['#777777', '#999999', '#bbbbbb', '#dddddd'],
-          borderRadius: 6,
-          barThickness: 40,
-          maxBarThickness: 40
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        padding: { left: 90, right: 20, top: 20, bottom: 20 },
-        indexAxis: 'y',
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.parsed.x}%`
-            }
-          }
-        },
-        scales: {
-          x: {
-            beginAtZero: true,
-            max: 100,
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#64748b', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { color: '#cbd5e1', font: { size: 12, weight: '600' } }
-          }
-        },
-        animation: {
-          duration: 1500,
-          easing: 'easeOutQuart'
-        }
-      }
-    });
-  }
-
-  // Skills Radar Chart
-  const radarCtx = document.getElementById('skillsRadarChart');
-  if (radarCtx) {
-    new Chart(radarCtx, {
-      type: 'radar',
-      data: {
-        labels: ['PCB Design', 'Embedded C/C++', 'Python', 'ROS2', 'Machine Learning', 'Firmware', 'Team Leadership'],
-        datasets: [{
-          label: 'Proficiency',
-          data: [88, 85, 80, 75, 70, 82, 78],
-          fill: true,
-          backgroundColor: 'rgba(255, 255, 255, 0.08)',
-          borderColor: '#888888',
-          pointBackgroundColor: '#888888',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: '#888888',
-          borderWidth: 2,
-          pointRadius: 4,
-          pointHoverRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.parsed.r}%`
-            }
-          }
-        },
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 100,
-            ticks: { display: false },
-            grid: { color: 'rgba(255,255,255,0.08)' },
-            angleLines: { color: 'rgba(255,255,255,0.08)' },
-            pointLabels: { color: '#cbd5e1', font: { size: 11, weight: '600' } }
-          }
-        },
-        animation: {
-          duration: 1500,
-          easing: 'easeOutQuart'
-        }
       }
     });
   }
@@ -908,7 +710,7 @@
     'credit-card': 'M12 20V9l7-4 4 4v11M3 10h18a1 1 0 011 1v7a1 1 0 01-1 1H3a1 1 0 01-1-1v-7a1 1 0 011-1z',
     settings: 'M20.59 13.41l-2.3-2.3a5 5 0 00-7.07 0L13.2 9.17a5 5 0 00-7.07 0l-2.3 2.3a5 5 0 000 7.07l2.3 2.3a5 5 0 007.07 0l2.3-2.3a5 5 0 000-7.07zM15 13a3 3 0 11-6 0 3 3 0 016 0z',
     x: 'M18 6L6 18M6 6l12 12',
-    'check-circle': 'M22 11.08V12a10 10 0 11-5.93-9.14M22 4H1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h21c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z',
+    'check-circle': 'M22 11.08V12a10 10 0 11-5.93-9.14M22 4H1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h21c1.1 0 2-.9 2 2V6c0-1.1-.9-2-2-2z',
     mail: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2L12 10l8-4v8L12 14l-8-4z',
     phone: 'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.63A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 011.45-.45c1.08.06 2.04.34 2.81.7 1.73.98 2.97 2.5 3.52 4.36a19.6 19.6 0 01-.25 3.73v3',
     users: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 21v-2a4 4 0 00-4-4H3a4 4 0 00-4 4v2M9 3H5a4 4 0 00-4 4v2a4 4 0 004 4h4a4 4 0 004-4V5a4 4 0 00-4-4zm7 18a4 4 0 00-4 4H5a4 4 0 01-4-4V5a4 4 0 014-4h12a4 4 0 014 4v2a4 4 0 01-4 4h-4',
@@ -944,21 +746,21 @@
   const lightboxImage = document.getElementById('lightboxImage');
 
   window.openLightbox = function (src) {
-    if (!src) return;
+    if (!src || !lightbox || !lightboxImage) return;
     lightboxImage.src = src;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
 
   window.closeLightbox = function () {
+    if (!lightbox) return;
     lightbox.classList.remove('open');
-    lightboxImage.src = '';
+    if (lightboxImage) lightboxImage.src = '';
     document.body.style.overflow = '';
   };
 
-  // Close on Escape key
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
       closeLightbox();
     }
   });
