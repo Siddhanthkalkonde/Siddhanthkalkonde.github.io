@@ -390,6 +390,7 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   border: 1px solid var(--border);
   animation: rotate 24s linear infinite;
+  pointer-events: none;
 }
 
 .avatar-ring.inner {
@@ -922,10 +923,16 @@ img[onclick] {
   padding: 20px;
   opacity: 0;
   transition: var(--transition);
+  pointer-events: none;
 }
 
 .project-card:hover .project-overlay {
   opacity: 1;
+}
+
+.project-detail-btn,
+.project-badge {
+  pointer-events: auto;
 }
 
 .project-badge {
