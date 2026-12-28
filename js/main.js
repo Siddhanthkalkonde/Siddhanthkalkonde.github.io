@@ -590,21 +590,38 @@
   const formSuccess = document.getElementById('formSuccess');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const btn = contactForm.querySelector('button[type="submit"]');
+      const formAction = contactForm.getAttribute('action');
       const originalText = btn.textContent;
 
       btn.textContent = 'Sending…';
       btn.disabled = true;
 
-      setTimeout(() => {
-        contactForm.style.display = 'none';
-        formSuccess.style.display = 'block';
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }, 1200);
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch(formAction, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          contactForm.style.display = 'none';
+          formSuccess.style.display = 'block';
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (err) {
+        btn.textContent = 'Failed — try again';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 2000);
+      }
     });
   }
 
@@ -658,7 +675,7 @@
     new Chart(barCtx, {
       type: 'bar',
       data: {
-        labels: ['Autonomous Navigation', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
+        labels: ['Autonomous Nav', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
         datasets: [{
           label: 'Interest Level',
           data: [90, 85, 80, 75],
@@ -671,6 +688,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        padding: { left: 90, right: 20, top: 20, bottom: 20 },
         indexAxis: 'y',
         plugins: {
           legend: { display: false },
