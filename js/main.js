@@ -347,6 +347,168 @@
         'Embedded C firmware',
         'Rapid prototyping platform'
       ]
+    },
+
+    // Project 7: Custom CM5 Carrier
+    7: {
+      title: 'Custom Raspberry Pi CM5 Carrier Board',
+      category: 'PCB Design · Embedded · IoT',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj7Img',
+      description:
+        'Custom carrier board for the Raspberry Pi Compute Module 5 featuring power delivery, IO expansion, camera and display interfaces, and embedded peripherals. Designed in KiCad with DFM considerations for rapid prototyping and production deployment.',
+      details: [
+        { label: 'Platform', value: 'Raspberry Pi CM5' },
+        { label: 'Design Tool', value: 'KiCad' },
+        { label: 'Interfaces', value: 'CSI, DSI, USB, GPIO, Ethernet' },
+        { label: 'Power', value: 'Custom PMIC, Multi-rail delivery' },
+        { label: 'Application', value: 'Rapid prototyping, Embedded IoT' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['Raspberry Pi CM5', 'KiCad', 'PCB Design', 'Embedded C', 'Power Electronics'],
+      highlights: [
+        'Custom CM5 carrier board design',
+        'Multi-rail power delivery system',
+        'Camera and display interface support',
+        'IO expansion headers',
+        'DFM-optimized PCB layout'
+      ]
+    },
+
+    // Project 8: TSAL System for F1 Cars
+    8: {
+      title: 'TSAL System for F1 Cars',
+      category: 'Automotive · Embedded · Aerospace',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj8Img',
+      description:
+        'Tractive System Active Light (TSAL) safety system for Formula-style electric vehicles. Provides high-voltage status indication with fail-safe LED signaling, CAN bus communication, and automotive-grade reliability for high-voltage tractive systems.',
+      details: [
+        { label: 'System', value: 'TSAL / High Voltage Safety' },
+        { label: 'Interface', value: 'CAN Bus' },
+        { label: 'Indicators', value: 'Fail-safe LED status lights' },
+        { label: 'Compliance', value: 'EV safety standards' },
+        { label: 'Application', value: 'F1 / Formula Electric Vehicles' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['Embedded C', 'CAN Bus', 'Automotive Safety', 'LED Signaling', 'High Voltage Systems'],
+      highlights: [
+        'High-voltage active light indication',
+        'Fail-safe LED status signaling',
+        'CAN bus integration for vehicle network',
+        'Automotive-grade reliability design',
+        'EV tractive system safety compliance'
+      ]
+    },
+
+    // Project 9: Custom NFC Cards
+    9: {
+      title: 'Custom NFC Cards',
+      category: 'Embedded · IoT · PCB Design',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj9Img',
+      description:
+        'Custom NFC/RFID smart cards with integrated antenna design, secure element integration, and custom enclosure. Designed for access control, contactless data exchange, and secure authentication applications.',
+      details: [
+        { label: 'Technology', value: 'NFC / RFID 13.56 MHz' },
+        { label: 'Chip', value: 'NXP Secure Element' },
+        { label: 'Antenna', value: 'Custom loop antenna design' },
+        { label: 'Application', value: 'Access Control, Data Exchange' },
+        { label: 'Form Factor', value: 'Standard smart card size' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['NFC', 'RFID', 'NXP', 'Antenna Design', 'IoT'],
+      highlights: [
+        'Custom NFC antenna design',
+        'Secure element integration',
+        'Contactless data exchange',
+        'Access control applications',
+        'Compact card form factor'
+      ]
+    },
+
+    // Project 10: FOC Sensors
+    10: {
+      title: 'FOC Sensors for Motor Control',
+      category: 'Embedded · Motor Control',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj10Img',
+      description:
+        'Field Oriented Control (FOC) sensor suite for precision motor control. Includes current sensors, position encoders, and Hall effect sensors enabling smooth, efficient BLDC and PMSM motor operation with real-time feedback.',
+      details: [
+        { label: 'Sensors', value: 'Current, Position, Hall Effect' },
+        { label: 'Control', value: 'Field Oriented Control (FOC)' },
+        { label: 'Motors', value: 'BLDC / PMSM' },
+        { label: 'Interface', value: 'Analog / Digital feedback' },
+        { label: 'Application', value: 'Precision motor drives' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['FOC', 'Current Sensors', 'Encoders', 'Hall Sensors', 'Motor Control'],
+      highlights: [
+        'Field Oriented Control implementation',
+        'Multi-sensor feedback fusion',
+        'Precision current sensing',
+        'Position and Hall effect sensing',
+        'Smooth, efficient motor operation'
+      ]
+    },
+
+    // Project 11: Custom ESCs
+    11: {
+      title: 'Custom Electronic Speed Controllers (ESCs)',
+      category: 'Embedded · Power Electronics · Motor Control',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj11Img',
+      description:
+        'Custom ESC design for BLDC and PMSM motors featuring MOSFET gate drivers, current sensing, and PWM control. Optimized for robotics and drone applications with telemetry feedback and over-current protection.',
+      details: [
+        { label: 'Power Stage', value: 'MOSFET H-Bridge' },
+        { label: 'Control', value: 'PWM / FOC' },
+        { label: 'Sensing', value: 'Current & Voltage feedback' },
+        { label: 'Communication', value: 'Telemetry feedback' },
+        { label: 'Application', value: 'Robotics, Drones, EVs' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['ESC', 'MOSFET', 'PWM', 'BLDC', 'Power Electronics'],
+      highlights: [
+        'Custom ESC architecture',
+        'MOSFET gate driver design',
+        'Current sensing and protection',
+        'PWM motor control',
+        'Telemetry feedback system'
+      ]
+    },
+
+    // Project 12: Custom Motor Drivers
+    12: {
+      title: 'Custom Motor Driver Boards',
+      category: 'Embedded · Power Electronics',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj12Img',
+      description:
+        'Custom motor driver boards for brushed and brushless DC motors. Features H-bridge topology, MOSFET gate drivers, current limiting, over-temperature protection, and compact PCB form factor for embedded applications.',
+      details: [
+        { label: 'Topology', value: 'H-Bridge / Half-Bridge' },
+        { label: 'Drivers', value: 'MOSFET Gate Drivers' },
+        { label: 'Protection', value: 'Over-current, Over-temperature' },
+        { label: 'Motors', value: 'Brushed DC / BLDC' },
+        { label: 'Application', value: 'Embedded motion systems' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['Motor Drivers', 'H-Bridge', 'Gate Drivers', 'Power Electronics'],
+      highlights: [
+        'H-bridge motor driver design',
+        'MOSFET gate driving circuitry',
+        'Over-current protection',
+        'Thermal management',
+        'Compact PCB form factor'
+      ]
     }
   };
 

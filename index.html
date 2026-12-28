@@ -394,6 +394,10 @@
         <button class="filter-btn" data-filter="ml">Machine Learning</button>
         <button class="filter-btn" data-filter="pcb">PCB Design</button>
         <button class="filter-btn" data-filter="aerospace">Aerospace</button>
+        <button class="filter-btn" data-filter="automotive">Automotive</button>
+        <button class="filter-btn" data-filter="power-electronics">Power Electronics</button>
+        <button class="filter-btn" data-filter="motor-control">Motor Control</button>
+        <button class="filter-btn" data-filter="iot">IoT</button>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
@@ -536,7 +540,151 @@
             <h3 class="project-title">Custom ESP32 Dev Board</h3>
             <p class="project-short">DIY PCB fabrication — full schematic, layout, and bring-up for rapid prototyping.</p>
             <div class="project-tech">
-              <span>ESP32</span><span>KiCad</span><li>Fabrication</span><span>Embedded C</span>
+              <span>ESP32</span><span>KiCad</span><span>Fabrication</span><span>Embedded C</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: Custom CM5 Carrier -->
+        <article class="project-card reveal" data-category="pcb embedded iot">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(7)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj7Img" src="" alt="Custom CM5 Carrier Board" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="layout"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">PCB Design · Embedded · IoT</span>
+            <h3 class="project-title">Custom CM5 Carrier Board</h3>
+            <p class="project-short">Custom carrier board for Raspberry Pi Compute Module 5 with power delivery, IO expansion, camera interfaces, and embedded peripherals.</p>
+            <div class="project-tech">
+              <span>Raspberry Pi CM5</span><span>KiCad</span><span>PCB Layout</span><span>Embedded C</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 8: TSAL System for F1 Cars -->
+        <article class="project-card reveal" data-category="automotive embedded aerospace">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(8)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj8Img" src="" alt="TSAL System for F1 Cars" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="zap"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Automotive · Embedded · Aerospace</span>
+            <h3 class="project-title">TSAL System for F1 Cars</h3>
+            <p class="project-short">Tractive System Active Light (TSAL) safety system for Formula-style electric vehicles with fail-safe LED signaling and CAN bus communication.</p>
+            <div class="project-tech">
+              <span>TSAL</span><span>CAN Bus</span><span>EV Safety</span><span>Embedded C</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 9: Custom NFC Cards -->
+        <article class="project-card reveal" data-category="embedded iot pcb">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(9)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj9Img" src="" alt="Custom NFC Cards" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="credit-card"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Embedded · IoT · PCB Design</span>
+            <h3 class="project-title">Custom NFC Cards</h3>
+            <p class="project-short">Custom NFC/RFID smart cards with integrated antenna design, secure element, and contactless data exchange for access control.</p>
+            <div class="project-tech">
+              <span>NFC</span><span>RFID</span><span>NXP</span><span>Antenna Design</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 10: FOC Sensors -->
+        <article class="project-card reveal" data-category="embedded motor-control">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(10)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj10Img" src="" alt="FOC Sensors" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="bar-chart-2"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Embedded · Motor Control</span>
+            <h3 class="project-title">FOC Sensors for Motor Control</h3>
+            <p class="project-short">Field Oriented Control sensor suite with current sensors, position encoders, and Hall sensors for smooth BLDC/PMSM operation.</p>
+            <div class="project-tech">
+              <span>FOC</span><span>Current Sensors</span><span>Encoders</span><span>Hall Sensors</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 11: Custom ESCs -->
+        <article class="project-card reveal" data-category="embedded power-electronics motor-control">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(11)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj11Img" src="" alt="Custom ESCs" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="zap"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Embedded · Power Electronics · Motor Control</span>
+            <h3 class="project-title">Custom Electronic Speed Controllers (ESCs)</h3>
+            <p class="project-short">Custom ESC design for BLDC/PMSM motors with MOSFET gate drivers, current sensing, PWM control, and telemetry feedback.</p>
+            <div class="project-tech">
+              <span>ESC</span><span>MOSFET</span><span>PWM</span><span>BLDC</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 12: Custom Motor Drivers -->
+        <article class="project-card reveal" data-category="embedded power-electronics">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(12)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj12Img" src="" alt="Custom Motor Drivers" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="settings"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Embedded · Power Electronics</span>
+            <h3 class="project-title">Custom Motor Driver Boards</h3>
+            <p class="project-short">H-bridge motor driver boards for brushed and brushless DC motors with gate drivers, current limiting, and over-temperature protection.</p>
+            <div class="project-tech">
+              <span>Motor Drivers</span><span>H-Bridge</span><span>Gate Drivers</span><span>Power Electronics</span>
             </div>
           </div>
         </article>
