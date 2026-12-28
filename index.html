@@ -6,7 +6,7 @@
   <title>Siddhanth Kalkonde | Embedded & Robotics Engineer</title>
   <meta name="description" content="Interactive portfolio of Siddhanth Kalkonde — Embedded & Robotics Engineer. PCB design, firmware, ROS2, autonomous systems, ML pipelines." />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e14'/%3E%3Cpath d='M30 30 L70 30 L50 70 Z' fill='%2300d4aa'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000000'/%3E%3Cpath d='M30 30 L70 30 L50 70 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <!-- Chart.js for interactive charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Feather icons -->
@@ -14,9 +14,8 @@
 </head>
 <body>
 
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
+  <!-- ASCII Background -->
+  <canvas id="ascii-bg" class="ascii-bg"></canvas>
 
   <!-- Navigation -->
   <nav class="nav" id="nav">
@@ -44,9 +43,6 @@
   <section class="hero" id="home">
     <div class="hero-bg">
       <div class="hero-grid-canvas"></div>
-      <div class="hero-glow glow-1"></div>
-      <div class="hero-glow glow-2"></div>
-      <div class="hero-glow glow-3"></div>
     </div>
 
     <div class="container">
@@ -58,7 +54,7 @@
         </div>
 
         <h1 class="hero-title reveal" style="transition-delay: 0.2s;">
-          Siddhanth <span class="gradient-text">Kalkonde</span>
+          Siddhanth Kalkonde
         </h1>
 
         <div class="hero-role reveal" style="transition-delay: 0.3s;">
@@ -205,27 +201,27 @@
         </div>
         <div class="chart-legend reveal">
           <div class="legend-item">
-            <span class="legend-color" style="background:#00d4aa"></span>
+            <span class="legend-color"></span>
             <span>Embedded Systems</span>
             <span class="legend-value">35%</span>
           </div>
           <div class="legend-item">
-            <span class="legend-color" style="background:#6366f1"></span>
+            <span class="legend-color"></span>
             <span>Robotics</span>
             <span class="legend-value">25%</span>
           </div>
           <div class="legend-item">
-            <span class="legend-color" style="background:#f59e0b"></span>
+            <span class="legend-color"></span>
             <span>PCB Design</span>
             <span class="legend-value">20%</span>
           </div>
           <div class="legend-item">
-            <span class="legend-color" style="background:#ef4444"></span>
+            <span class="legend-color"></span>
             <span>Machine Learning</span>
             <span class="legend-value">12%</span>
           </div>
           <div class="legend-item">
-            <span class="legend-color" style="background:#8b5cf6"></span>
+            <span class="legend-color"></span>
             <span>Firmware & IoT</span>
             <span class="legend-value">8%</span>
           </div>
@@ -411,7 +407,7 @@
             <div class="project-img-wrap">
               <img id="proj1Img" src="" alt="Autonomous Agriculture Bot" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
               <div class="project-img-fallback">
-                <div class="project-img-icon"><i data-feather="robot"></i></div>
+                <div class="project-img-icon"><i data-feather="cpu"></i></div>
               </div>
             </div>
           </div>
@@ -459,7 +455,7 @@
             <div class="project-img-wrap">
               <img id="proj3Img" src="" alt="Rocket Flight Controller" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
               <div class="project-img-fallback">
-                <div class="project-img-icon"><i data-feather="rocket"></i></div>
+                <div class="project-img-icon"><i data-feather="send"></i></div>
               </div>
             </div>
           </div>

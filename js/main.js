@@ -6,41 +6,116 @@
 (function () {
   'use strict';
 
-  // ---- Custom Cursor ----
-  const cursor = document.getElementById('cursor');
-  const cursorDot = document.getElementById('cursorDot');
+  // ---- ASCII Background ----
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const asciiCanvas = document.getElementById('ascii-bg');
+  let width, height, cols, rows, chars, mouseX = -1000, mouseY = -1000;
+  let clickX = -1000, clickY = -1000, clickTime = 0;
 
-  document.addEventListener('mousemove', (e) => {
-    const posX = e.clientX;
-    const posY = e.clientY;
+  const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+  const fontSize = 14;
 
-    cursorDot.style.left = `${posX}px`;
-    cursorDot.style.top = `${posY}px`;
+  function resizeAscii() {
+    if (!asciiCanvas) return;
+    width = asciiCanvas.width = window.innerWidth;
+    height = asciiCanvas.height = window.innerHeight;
+    cols = Math.floor(width / fontSize);
+    rows = Math.floor(height / fontSize);
+    chars = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        chars.push({
+          x: c * fontSize + fontSize / 2,
+          y: r * fontSize + fontSize / 2,
+          base: charSet[Math.floor(Math.random() * charSet.length)],
+          cur: charSet[Math.floor(Math.random() * charSet.length)],
+          offset: Math.random() * Math.PI * 2,
+          drift: 0.4 + Math.random() * 0.6,
+          brightness: 0.2 + Math.random() * 0.3
+        });
+      }
+    }
+  }
 
-    cursor.animate({
-      left: `${posX}px`,
-      top: `${posY}px`
-    }, { duration: 500, fill: 'forwards' });
+  window.addEventListener('resize', resizeAscii);
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+  window.addEventListener('click', (e) => {
+    clickX = e.clientX;
+    clickY = e.clientY;
+    clickTime = Date.now();
   });
 
-  // Cursor hover effects
-  const hoverables = document.querySelectorAll('a, button, .project-card, .btn, .filter-btn, .social-link, .work-card, .interest-card');
-  hoverables.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      document.body.classList.add('cursor-active');
-      cursor.style.background = 'rgba(0, 212, 170, 0.25)';
-      cursor.style.borderColor = 'transparent';
-      cursorDot.style.transform = 'scale(0.5)';
-    });
-    el.addEventListener('mouseleave', () => {
-      document.body.classList.remove('cursor-active');
-      cursor.style.background = 'rgba(0, 212, 170, 0.1)';
-      cursor.style.borderColor = 'var(--accent)';
-      cursorDot.style.transform = 'scale(1)';
-    });
-  });
+  function drawAscii() {
+    if (!asciiCanvas || reducedMotion) {
+      if (!reducedMotion) return;
+      // static draw once
+      if (asciiCanvas && !window.__asciiStaticDrawn) {
+        const ctx = asciiCanvas.getContext('2d');
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#333333';
+        ctx.font = fontSize + 'px monospace';
+        if (chars.length === 0) resizeAscii();
+        chars.forEach(ch => {
+          ctx.globalAlpha = ch.brightness;
+          ctx.fillText(ch.base, ch.x, ch.y);
+        });
+        window.__asciiStaticDrawn = true;
+      }
+      return;
+    }
+    const ctx = asciiCanvas.getContext('2d');
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = fontSize + 'px monospace';
+    const time = Date.now() * 0.001;
 
-  // ---- Navigation ----
+    chars.forEach(ch => {
+      // slow wave drift
+      const wave = Math.sin(time * 0.5 + ch.offset) * 6;
+      const drawX = ch.x + wave;
+      const drawY = ch.y + Math.cos(time * 0.3 + ch.offset) * 3;
+
+      // cursor proximity
+      const dx = mouseX - drawX;
+      const dy = mouseY - drawY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const nearCursor = dist < 160;
+
+      // click ripple
+      const ripple = Date.now() - clickTime;
+      const rdx = clickX - drawX;
+      const rdy = clickY - drawY;
+      const rdist = Math.sqrt(rdx * rdx + rdy * rdy);
+      const rippleActive = ripple < 800 && rdist < ripple * 0.9 + 100;
+
+      let brightness = ch.brightness;
+      let char = ch.base;
+
+      if (rippleActive) {
+        brightness = 0.3 + 0.7 * (1 - ripple / 800);
+        char = charSet[Math.floor(Math.random() * charSet.length)];
+      } else if (nearCursor) {
+        brightness = 0.6 + 0.4 * (1 - dist / 160);
+        char = dist < 80 ? charSet[Math.floor(Math.random() * charSet.length)] : ch.base;
+      }
+
+      ctx.globalAlpha = Math.min(1, brightness);
+      ctx.fillStyle = nearCursor || rippleActive ? '#ffffff' : '#666666';
+      ctx.fillText(char, drawX, drawY);
+    });
+
+    requestAnimationFrame(drawAscii);
+  }
+
+  resizeAscii();
+  if (!reducedMotion) {
+    drawAscii();
+  } else {
+    drawAscii();
+  }
+
   const nav = document.getElementById('nav');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
@@ -635,7 +710,7 @@
         labels: ['Embedded Systems', 'Robotics', 'PCB Design', 'Machine Learning', 'Firmware & IoT'],
         datasets: [{
           data: [35, 25, 20, 12, 8],
-          backgroundColor: ['#00d4aa', '#6366f1', '#f59e0b', '#ef4444', '#8b5cf6'],
+          backgroundColor: ['#333333', '#555555', '#777777', '#999999', '#bbbbbb'],
           borderWidth: 0,
           hoverOffset: 20,
           cutout: '75%'
@@ -679,7 +754,7 @@
         datasets: [{
           label: 'Interest Level',
           data: [90, 85, 80, 75],
-          backgroundColor: ['#00d4aa', '#6366f1', '#f59e0b', '#ef4444'],
+          backgroundColor: ['#777777', '#999999', '#bbbbbb', '#dddddd'],
           borderRadius: 6,
           barThickness: 40,
           maxBarThickness: 40
@@ -737,12 +812,12 @@
           label: 'Proficiency',
           data: [88, 85, 80, 75, 70, 82, 78],
           fill: true,
-          backgroundColor: 'rgba(0, 212, 170, 0.25)',
-          borderColor: '#00d4aa',
-          pointBackgroundColor: '#00d4aa',
+          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          borderColor: '#888888',
+          pointBackgroundColor: '#888888',
           pointBorderColor: '#fff',
           pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: '#00d4aa',
+          pointHoverBorderColor: '#888888',
           borderWidth: 2,
           pointRadius: 4,
           pointHoverRadius: 6
