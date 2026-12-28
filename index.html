@@ -4,30 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siddhanth Kalkonde | Embedded & Robotics Engineer</title>
-  <meta name="description" content="Embedded & Robotics Engineer portfolio — PCB design, firmware, ROS2, autonomous systems, and ML pipelines." />
+  <meta name="description" content="Interactive portfolio of Siddhanth Kalkonde — Embedded & Robotics Engineer. PCB design, firmware, ROS2, autonomous systems, ML pipelines." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e14'/%3E%3Cpath d='M30 30 L70 30 L50 70 Z' fill='%2300d4aa'/%3E%3C/svg%3E" />
+  <!-- Chart.js for interactive charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Feather icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
 </head>
 <body>
 
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav" id="nav">
     <div class="container">
-      <a href="#" class="nav-brand">S<span>K</span></a>
+      <a href="#" class="nav-brand" data-i="navBrand">S<span>K</span></a>
 
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#freelance">Freelance</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-i="navHome">Home</a></li>
+        <li><a href="#about" data-i="navAbout">About</a></li>
+        <li><a href="#work-areas" data-i="navWork">Work Areas</a></li>
+        <li><a href="#interests" data-i="navInterests">Interests</a></li>
+        <li><a href="#projects" data-i="navProjects">Projects</a></li>
+        <li><a href="#experience" data-i="navExperience">Experience</a></li>
+        <li><a href="#skills" data-i="navSkills">Skills</a></li>
+        <li><a href="#contact" data-i="navContact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -35,59 +43,83 @@
   <!-- Hero -->
   <section class="hero" id="home">
     <div class="hero-bg">
-      <div class="hero-gradient"></div>
+      <div class="hero-grid-canvas"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="hero-glow glow-3"></div>
     </div>
+
     <div class="container">
       <div class="hero-content reveal">
-        <div class="contact-chip">
-          <svg viewBox="0 0 24 24"><path d="M22 6c0-1.1-0.9-2-2-2H4c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2V6z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Open to opportunities · Pune, India
+        <div class="hero-kicker reveal" style="transition-delay: 0.1s;">
+          <span class="badge-pill">Open to opportunities</span>
+          <span class="dot"></span>
+          <span>Pune, India</span>
         </div>
 
-        <h1 class="gradient-text">Siddhanth Kalkonde</h1>
-        <div class="role">Embedded &amp; Robotics Engineer</div>
-        <p>BTech Mechanical Engineering (R&AI) at MIT ADT University. I build from schematic to deployment — firmware, PCBs, autonomous systems, and ML pipelines. Freelance embedded engineer with hands-on client project delivery.</p>
+        <h1 class="hero-title reveal" style="transition-delay: 0.2s;">
+          Siddhanth <span class="gradient-text">Kalkonde</span>
+        </h1>
 
-        <div class="hero-actions">
+        <div class="hero-role reveal" style="transition-delay: 0.3s;">
+          Embedded &amp; Robotics Engineer
+        </div>
+
+        <p class="hero-desc reveal" style="transition-delay: 0.4s;">
+          I build from schematic to deployment — firmware, PCBs, autonomous systems, and ML pipelines.
+          Currently Secretary &amp; Electronics Lead at Team Volta and PCB Design Intern at Defence Forge Industries.
+        </p>
+
+        <div class="hero-actions reveal" style="transition-delay: 0.5s;">
           <a href="#contact" class="btn btn-primary">Let's work together</a>
-          <a href="#projects" class="btn btn-outline">View projects</a>
+          <a href="#projects" class="btn btn-outline">Explore projects</a>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat"><div class="number">12+</div><div class="label">Projects Built</div></div>
-          <div class="stat"><div class="number">3</div><div class="label">Internships</div></div>
-          <div class="stat"><div class="number">4+</div><div class="label">Freelance Builds</div></div>
+        <div class="hero-stats reveal" style="transition-delay: 0.6s;">
+          <div class="stat-item">
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">Internships</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="4">0</div>
+            <div class="stat-label">Freelance Builds</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="2">0</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-image reveal" style="transition-delay: 0.15s;">
-        <div class="avatar-wrap">
-          <div class="avatar-gradient"></div>
-          <div class="avatar-ring"></div>
-          <img id="profileAvatar" src="" alt="Profile" onerror="this.style.display='none'; document.getElementById('avatarGradient').style.display='flex';" />
-          <div id="avatarGradient" class="avatar-fallback" style="display:none;">
-            <svg viewBox="0 0 100 100" width="80" height="80" style="display:block;margin:0 auto;">
-              <circle cx="50" cy="32" r="18" fill="none" stroke="white" stroke-width="3"/>
-              <path d="M32 70 Q50 40 68 70" fill="none" stroke="white" stroke-width="3"/>
-            </svg>
+      <div class="hero-visual reveal" style="transition-delay: 0.7s;">
+        <div class="avatar-container">
+          <div class="avatar-ring outer"></div>
+          <div class="avatar-ring inner"></div>
+          <div class="avatar-core">
+            <img id="profileAvatar" src="" alt="Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="avatar-fallback">
+              <i data-feather="cpu"></i>
+            </div>
           </div>
-          <div class="avatar-badge">Embedded &amp; Robotics</div>
+          <div class="avatar-label">S. Kalkonde</div>
         </div>
-        <div class="pcb-wrap mt-32 reveal" style="transition-delay: 0.3s;">
-          <div class="pcb-gradient"></div>
-          <img id="pcbImg" src="" alt="PCB" onerror="this.style.display='none'; document.getElementById('pcbGradient').style.display='flex';" />
-          <div id="pcbGradient" class="pcb-fallback" style="display:none;">
-            <svg viewBox="0 0 400 300" width="100%" height="100%" style="display:block;">
-              <rect width="400" height="300" rx="16" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-              <line x1="40" y1="60" x2="360" y2="60" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-              <line x1="40" y1="140" x2="360" y2="140" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-              <line x1="40" y1="220" x2="360" y2="220" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-              <circle cx="80" cy="90" r="6" fill="none" stroke="#00d4aa" stroke-width="2"/>
-              <circle cx="220" cy="170" r="6" fill="none" stroke="#00d4aa" stroke-width="2"/>
-              <circle cx="300" cy="250" r="6" fill="none" stroke="#00d4aa" stroke-width="2"/>
-              <rect x="120" y="100" width="20" height="40" rx="4" fill="none" stroke="rgba(0,212,170,0.35)" stroke-width="2"/>
-              <rect x="260" y="180" width="40" height="20" rx="4" fill="none" stroke="rgba(0,212,170,0.35)" stroke-width="2"/>
-            </svg>
+
+        <div class="hero-chip-row">
+          <div class="hero-chip chip-pcb">
+            <i data-feather="layout"></i>
+            <span>PCB Design</span>
+          </div>
+          <div class="hero-chip chip-firmware">
+            <i data-feather="code"></i>
+            <span>Firmware</span>
+          </div>
+          <div class="hero-chip chip-ros">
+            <i data-feather="git-branch"></i>
+            <span>ROS2</span>
           </div>
         </div>
       </div>
@@ -97,35 +129,249 @@
   <!-- About -->
   <section class="section" id="about">
     <div class="container">
-      <div class="section-tag reveal">01</div>
-      <h2 class="section-title reveal">About Me</h2>
-      <p class="section-subtitle reveal">Embedded systems, robotics, and PCB design — from concept to fabrication.</p>
+      <div class="section-header reveal">
+        <span class="section-kicker">01</span>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-desc">Embedded systems, robotics, and PCB design — from concept to fabrication.</p>
+      </div>
 
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>I'm an Embedded &amp; Robotics Engineer passionate about building hardware that moves, senses, and thinks. My work spans the full stack — from schematic capture and PCB layout in KiCad to embedded C/C++ firmware, ROS2-based robotics, and machine learning pipelines deployed on edge devices like the Jetson Orin Nano.</p>
-          <p>Currently Secretary &amp; Electronics Lead at Team Volta (MIT ADT's ABU Robocon club), PCB Design Intern at Defence Forge Industries, and a freelance embedded systems engineer delivering client projects end-to-end.</p>
-          <div class="location-badge reveal">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Pune, India
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <h3>Who I am</h3>
+          <p>I'm an <strong>Embedded & Robotics Engineer</strong> passionate about building hardware that moves, senses, and thinks. My work spans the full stack — from schematic capture and PCB layout in KiCad to embedded C/C++ firmware, ROS2-based robotics, and machine learning pipelines deployed on edge devices like the Jetson Orin Nano.</p>
+          <p>Currently <strong>Secretary & Electronics Lead at Team Volta</strong> (MIT ADT's ABU Robocon club), <strong>PCB Design Intern at Defence Forge Industries</strong>, and a freelance embedded systems engineer delivering client projects end-to-end.</p>
+
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat-number">5+</div>
+              <div class="about-stat-label">Skills Mastered</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-number">12+</div>
+              <div class="about-stat-label">Projects Delivered</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-number">3</div>
+              <div class="about-stat-label">Organizations</div>
+            </div>
+          </div>
+
+          <div class="about-contact">
+            <a href="mailto:siddhanth.kalkonde@yahoo.com" class="btn btn-outline">Email Me</a>
+            <a href="https://linkedin.com/in/siddhanth-kalkonde" target="_blank" class="btn btn-outline">LinkedIn</a>
           </div>
         </div>
 
-        <div class="pcb-wrap reveal">
-          <div class="pcb-gradient"></div>
-          <img id="aboutPcb" src="" alt="PCB Design" onerror="this.style.display='none'; document.getElementById('aboutPcbGradient').style.display='flex';" />
-          <div id="aboutPcbGradient" class="pcb-fallback" style="display:none;">
-            <svg viewBox="0 0 400 400" width="100%" height="100%" style="display:block;">
-              <rect width="400" height="400" rx="20" fill="none" stroke="rgba(0,212,170,0.12)" stroke-width="2"/>
-              <line x1="40" y1="80" x2="360" y2="80" stroke="rgba(0,212,170,0.2)" stroke-width="2"/>
-              <line x1="40" y1="200" x2="360" y2="200" stroke="rgba(0,212,170,0.2)" stroke-width="2"/>
-              <line x1="40" y1="320" x2="360" y2="320" stroke="rgba(0,212,170,0.2)" stroke-width="2"/>
-              <circle cx="100" cy="120" r="5" fill="#00d4aa"/>
-              <circle cx="300" cy="240" r="5" fill="#00d4aa"/>
-              <circle cx="150" cy="360" r="5" fill="#00d4aa"/>
-              <rect x="180" y="100" width="40" height="160" rx="6" fill="none" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-              <rect x="60" y="260" width="120" height="20" rx="4" fill="none" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-            </svg>
+        <div class="about-visual reveal" style="transition-delay: 0.2s;">
+          <div class="about-card">
+            <div class="about-card-glow"></div>
+            <img id="aboutImg" src="" alt="About" onerror="this.style.display='none'; this.parentElement.querySelector('.about-card-fallback').style.display='flex';" />
+            <div class="about-card-fallback">
+              <div class="about-card-icon">
+                <i data-feather="layers"></i>
+              </div>
+            </div>
+            <div class="about-card-content">
+              <h4>Siddhanth Kalkonde</h4>
+              <span class="about-card-role">Embedded & Robotics Engineer</span>
+              <div class="about-card-location">
+                <i data-feather="map-pin" class="small"></i>
+                <span>Pune, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Areas -->
+  <section class="section section-alt" id="work-areas">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">02</span>
+        <h2 class="section-title">Areas I've Worked In</h2>
+        <p class="section-desc">Technical domains and industries where I've delivered real results.</p>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="chart-section reveal">
+        <div class="chart-header">
+          <h3>Work Distribution</h3>
+          <p>Percentage of time/effort across technical domains</p>
+        </div>
+        <div class="chart-container pie-wrapper">
+          <canvas id="workPieChart"></canvas>
+        </div>
+        <div class="chart-legend reveal">
+          <div class="legend-item">
+            <span class="legend-color" style="background:#00d4aa"></span>
+            <span>Embedded Systems</span>
+            <span class="legend-value">35%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:#6366f1"></span>
+            <span>Robotics</span>
+            <span class="legend-value">25%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:#f59e0b"></span>
+            <span>PCB Design</span>
+            <span class="legend-value">20%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:#ef4444"></span>
+            <span>Machine Learning</span>
+            <span class="legend-value">12%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:#8b5cf6"></span>
+            <span>Firmware & IoT</span>
+            <span class="legend-value">8%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work Area Cards -->
+      <div class="work-grid reveal">
+        <div class="work-card reveal">
+          <div class="work-icon">
+            <i data-feather="circuit-board"></i>
+          </div>
+          <div class="work-content">
+            <h3>Embedded Systems</h3>
+            <p>ESP32, STM32, Raspberry Pi, Jetson Orin Nano — sensor fusion, real-time control, and edge AI deployment.</p>
+            <ul class="work-tags">
+              <li>ESP32</li><li>STM32</li><li>Jetson Orin Nano</li><li>RTOS</li>
+            </ul>
+          </div>
+          <div class="work-stat">
+            <span class="work-number">35%</span>
+            <span class="work-label">Focus</span>
+          </div>
+        </div>
+
+        <div class="work-card reveal">
+          <div class="work-icon">
+            <i data-feather="cpu"></i>
+          </div>
+          <div class="work-content">
+            <h3>Robotics & Automation</h3>
+            <p>Autonomous bots, swerve drive, flight controllers, ROS2, and competition-grade robotic systems.</p>
+            <ul class="work-tags">
+              <li>ROS2</li><li>SLAM</li><li>Computer Vision</li><li>Actuation</li>
+            </ul>
+          </div>
+          <div class="work-stat">
+            <span class="work-number">25%</span>
+            <span class="work-label">Focus</span>
+          </div>
+        </div>
+
+        <div class="work-card reveal">
+          <div class="work-icon">
+            <i data-feather="layout"></i>
+          </div>
+          <div class="work-content">
+            <h3>PCB Design & Fabrication</h3>
+            <p>KiCad schematic capture, layout, DFM, Gerber generation, and DIY fabrication for defence and commercial products.</p>
+            <ul class="work-tags">
+              <li>KiCad</li><li>Gerber</li><li>DFM</li><li>Fabrication</li>
+            </ul>
+          </div>
+          <div class="work-stat">
+            <span class="work-number">20%</span>
+            <span class="work-label">Focus</span>
+          </div>
+        </div>
+
+        <div class="work-card reveal">
+          <div class="work-icon">
+            <i data-feather="bar-chart-2"></i>
+          </div>
+          <div class="work-content">
+            <h3>Machine Learning</h3>
+            <p>Custom datasets, thermal imaging models, ML pipelines, and inference deployment on edge devices.</p>
+            <ul class="work-tags">
+              <li>Python</li><li>TensorFlow</li><li>YOLO</li><li>Edge AI</li>
+            </ul>
+          </div>
+          <div class="work-stat">
+            <span class="work-number">12%</span>
+            <span class="work-label">Focus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section class="section" id="interests">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">03</span>
+        <h2 class="section-title">Interests & Focus Areas</h2>
+        <p class="section-desc">Domains I'm passionate about and actively exploring.</p>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-section reveal">
+        <div class="chart-header">
+          <h3>Interest Levels</h3>
+          <p>Relative interest across emerging technology areas</p>
+        </div>
+        <div class="chart-container bar-wrapper">
+          <canvas id="interestBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Interest Cards -->
+      <div class="interest-grid reveal">
+        <div class="interest-card reveal">
+          <div class="interest-badge">Autonomous Systems</badge>
+          <div class="interest-icon">
+            <i data-feather="robot"></i>
+          </div>
+          <h3>Autonomous Navigation</h3>
+          <p>Building robots that perceive, decide, and act — SLAM, path planning, and real-time obstacle avoidance.</p>
+          <div class="interest-progress">
+            <div class="interest-progress-bar" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-badge">Edge AI</badge>
+          <div class="interest-icon">
+            <i data-feather="zap"></i>
+          </div>
+          <h3>Embedded Machine Learning</h3>
+          <p>Deploying ML models on resource-constrained devices — Jetson, ESP32, and TinyML.</p>
+          <div class="interest-progress">
+            <div class="interest-progress-bar" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-badge">Aerospace</badge>
+          <div class="interest-icon">
+            <i data-feather="rocket"></i>
+          </div>
+          <h3>Flight Systems</h3>
+          <p>Rocket flight controllers, IMU sensor fusion, and actuation for high-vibration environments.</p>
+          <div class="interest-progress">
+            <div class="interest-progress-bar" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-badge">Agri-Tech</badge>
+          <div class="interest-icon">
+            <i data-feather="sun"></i>
+          </div>
+          <h3>Agricultural Robotics</h3>
+          <p>Vineyard disease detection, thermal imaging, and autonomous farming solutions.</p>
+          <div class="interest-progress">
+            <div class="interest-progress-bar" style="width: 75%;"></div>
           </div>
         </div>
       </div>
@@ -133,13 +379,15 @@
   </section>
 
   <!-- Projects -->
-  <section class="section" id="projects">
+  <section class="section section-alt" id="projects">
     <div class="container">
-      <div class="section-tag reveal">02</div>
-      <h2 class="section-title reveal">Projects</h2>
-      <p class="section-subtitle reveal">Robotics · Computer Vision · Embedded Systems · PCB Design</p>
+      <div class="section-header reveal">
+        <span class="section-kicker">04</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Selected works from concept to deployment.</p>
+      </div>
 
-      <div class="filter reveal">
+      <div class="project-filter reveal">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="robotics">Robotics</button>
         <button class="filter-btn" data-filter="embedded">Embedded</button>
@@ -152,292 +400,298 @@
         <!-- Project 1 -->
         <article class="project-card reveal" data-category="robotics ml">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj1Img" src="" alt="Autonomous Agriculture Bot" onerror="this.style.display='none'; document.getElementById('proj1Grad').style.display='flex';" />
-            <div id="proj1Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <path d="M60 140 Q200 60 340 140" fill="none" stroke="rgba(0,212,170,0.25)" stroke-width="3"/>
-                <circle cx="200" cy="110" r="10" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <rect x="170" y="150" width="60" height="30" rx="6" fill="none" stroke="rgba(0,212,170,0.3)" stroke-width="2"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-inprogress">In Progress</span>
+              <button class="project-detail-btn" onclick="openProjectModal(1)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">In Progress</span>
+            <div class="project-img-wrap">
+              <img id="proj1Img" src="" alt="Autonomous Agriculture Bot" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="robot"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">Robotics · Computer Vision · ML</span>
-            <h3>Autonomous Agriculture Bot — Vineyard Disease Detection</h3>
-            <p>Jetson Orin Nano-based autonomous robot for vineyard disease detection using a thermal ML dataset. Incorporates a Microwave Microbial Detection (MMD) subsystem. Targeting real-world agricultural deployment through MIT ADT Mini Project.</p>
-            <div class="project-tags">
-              <span>Jetson Orin Nano</span><span>Thermal Imaging</span><span>ML</span><span>MMD Subsystem</span><span>ROS2</span><span>Python</span>
+            <span class="project-cat">Robotics · ML · Computer Vision</span>
+            <h3 class="project-title">Autonomous Agriculture Bot</h3>
+            <p class="project-short">Jetson Orin Nano-based vineyard disease detection with thermal ML and MMD subsystem.</p>
+            <div class="project-tech">
+              <span>Jetson Orin Nano</span><span>Thermal Imaging</span><span>ROS2</span><span>Python</span>
             </div>
-            <span class="status-chip">In Progress</span>
           </div>
         </article>
 
         <!-- Project 2 -->
         <article class="project-card reveal" data-category="embedded">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj2Img" src="" alt="Distributed Embedded Monitoring" onerror="this.style.display='none'; document.getElementById('proj2Grad').style.display='flex';" />
-            <div id="proj2Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <circle cx="80" cy="100" r="16" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <line x1="96" y1="100" x2="310" y2="100" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-                <circle cx="326" cy="100" r="12" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <rect x="290" y="60" width="40" height="80" rx="6" fill="none" stroke="rgba(0,212,170,0.25)" stroke-width="2"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(2)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">Completed</span>
+            <div class="project-img-wrap">
+              <img id="proj2Img" src="" alt="Distributed Monitoring" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="monitor"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">Embedded Systems · Sensor Fusion</span>
-            <h3>Distributed Embedded Monitoring System</h3>
-            <p>ESP32 sensor node transmitting six-channel binary UART packets to a Raspberry Pi dashboard on an ILI9341 TFT — ultrasonic distance, gas, smoke, temperature, voltage, and RPM. Animated PIL gauge UI with EMA smoothing and system log overlay.</p>
-            <div class="project-tags">
-              <span>ESP32</span><span>Raspberry Pi</span><span>ILI9341 TFT</span><span>UART</span><span>Python / PIL</span>
+            <span class="project-cat">Embedded Systems · Sensor Fusion</span>
+            <h3 class="project-title">Distributed Monitoring System</h3>
+            <p class="project-short">ESP32 → Raspberry Pi dashboard on ILI9341 TFT with 6-channel UART binary protocol.</p>
+            <div class="project-tech">
+              <span>ESP32</span><span>Raspberry Pi</span><span>UART</span><span>PIL</span>
             </div>
-            <span class="status-chip">Completed</span>
           </div>
         </article>
 
         <!-- Project 3 -->
         <article class="project-card reveal" data-category="aerospace embedded">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj3Img" src="" alt="Embedded Flight Controller" onerror="this.style.display='none'; document.getElementById('proj3Grad').style.display='flex';" />
-            <div id="proj3Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <path d="M200 40 L260 110 L200 100 L140 110 Z" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <circle cx="200" cy="100" r="14" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <line x1="200" y1="114" x2="200" y2="170" stroke="#00d4aa" stroke-width="2" stroke-dasharray="4,4"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(3)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">Completed</span>
+            <div class="project-img-wrap">
+              <img id="proj3Img" src="" alt="Rocket Flight Controller" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="rocket"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">Aerospace · Firmware</span>
-            <h3>Embedded Flight Controller for Rocket</h3>
-            <p>Designed and programmed an embedded flight controller for a small-scale rocket — handling sensor acquisition, stabilisation logic, and actuation. Custom firmware built for real-time reliability under high-vibration launch conditions.</p>
-            <div class="project-tags">
-              <span>Embedded C/C++</span><span>IMU / Sensor Fusion</span><span>Real-time Firmware</span><span>Actuation Control</span>
+            <span class="project-cat">Aerospace · Firmware</span>
+            <h3 class="project-title">Embedded Flight Controller</h3>
+            <p class="project-short">Custom firmware for small-scale rocket — sensor acquisition, stabilisation, actuation.</p>
+            <div class="project-tech">
+              <span>Embedded C</span><span>IMU</span><span>Sensor Fusion</span><span>Actuation</span>
             </div>
-            <span class="status-chip">Completed</span>
           </div>
         </article>
 
         <!-- Project 4 -->
         <article class="project-card reveal" data-category="robotics">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj4Img" src="" alt="Swerve Drive Module" onerror="this.style.display='none'; document.getElementById('proj4Grad').style.display='flex';" />
-            <div id="proj4Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <circle cx="120" cy="110" r="22" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <circle cx="280" cy="110" r="22" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <circle cx="200" cy="50" r="22" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <circle cx="200" cy="170" r="22" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <line x1="200" y1="28" x2="200" y2="38" stroke="#00d4aa" stroke-width="2"/>
-                <line x1="200" y1="162" x2="200" y2="172" stroke="#00d4aa" stroke-width="2"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(4)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">Completed</span>
+            <div class="project-img-wrap">
+              <img id="proj4Img" src="" alt="Swerve Drive Module" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="maximize"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">Robotics · Drive Systems</span>
-            <h3>Swerve Drive Module — ABU Robocon</h3>
-            <p>Full swerve drive module for Team Volta's ABU Robocon competition robot using DDS &lt;115 hub motor. Led sponsorship acquisition and mechanical integration for MIT ADT's international Robocon campaign.</p>
-            <div class="project-tags">
-              <span>DDS &lt;115 Hub Motor</span><span>Swerve Drive</span><span>ABU Robocon</span><span>Embedded Control</span>
+            <span class="project-cat">Robotics · Drive Systems</span>
+            <h3 class="project-title">Swerve Drive Module</h3>
+            <p class="project-short">ABU Robocon swerve drive with DDS &lt;115 hub motor. Sponsorship & mechanical integration lead.</p>
+            <div class="project-tech">
+              <span>Swerve Drive</span><span>DDS Motor</span><span>Robocon</span><span>Embedded Control</span>
             </div>
-            <span class="status-chip">Completed</span>
           </div>
         </article>
 
         <!-- Project 5 -->
         <article class="project-card reveal" data-category="ml">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj5Img" src="" alt="Plant Disease Detection" onerror="this.style.display='none'; document.getElementById('proj5Grad').style.display='flex';" />
-            <div id="proj5Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <path d="M80 140 Q200 50 320 140" fill="none" stroke="#00d4aa" stroke-width="3"/>
-                <path d="M100 130 Q200 60 300 130" fill="none" stroke="rgba(0,212,170,0.3)" stroke-width="2"/>
-                <circle cx="200" cy="100" r="6" fill="#00d4aa"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(5)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">Completed</span>
+            <div class="project-img-wrap">
+              <img id="proj5Img" src="" alt="Plant Disease Detection" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="flower"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">Machine Learning · Agriculture</span>
-            <h3>Plant Disease Detection — Custom ML Model</h3>
-            <p>Trained a custom ML model on a self-curated plant disease dataset for real-time disease classification. End-to-end pipeline from data collection and labelling to model training and inference deployment.</p>
-            <div class="project-tags">
-              <span>Python</span><span>Custom Dataset</span><span>ML Training</span><span>Computer Vision</span>
+            <span class="project-cat">Machine Learning · Agriculture</span>
+            <h3 class="project-title">Plant Disease Detection</h3>
+            <p class="project-short">Custom ML model on self-curated dataset — data collection to inference deployment.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Custom Dataset</span><span>Computer Vision</span><span>ML Training</span>
             </div>
-            <span class="status-chip">Completed</span>
           </div>
         </article>
 
         <!-- Project 6 -->
         <article class="project-card reveal" data-category="pcb iot">
           <div class="project-thumb">
-            <div class="proj-grad"></div>
-            <img id="proj6Img" src="" alt="Custom ESP32 Board" onerror="this.style.display='none'; document.getElementById('proj6Grad').style.display='flex';" />
-            <div id="proj6Grad" class="proj-fallback" style="display:none;">
-              <svg viewBox="0 0 400 200" width="100%" height="100%" style="display:block;">
-                <rect width="400" height="200" rx="12" fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="2"/>
-                <rect x="140" y="60" width="120" height="80" rx="8" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <circle cx="180" cy="100" r="8" fill="none" stroke="#00d4aa" stroke-width="2"/>
-                <rect x="170" y="40" width="20" height="12" rx="2" fill="none" stroke="#00d4aa" stroke-width="2"/>
-              </svg>
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(6)">View Details <i data-feather="arrow-right"></i></button>
             </div>
-            <span class="project-badge">Completed</span>
+            <div class="project-img-wrap">
+              <img id="proj6Img" src="" alt="Custom ESP32 Board" onerror="this.style.display='none'; this.parentElement.querySelector('.project-img-fallback').style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="circuit-board"></i></div>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <span class="project-category">PCB Design · IoT</span>
-            <h3>Custom ESP32 Development Board</h3>
-            <p>Designed and manufactured a custom ESP32 development board with DIY PCB fabrication. Full schematic, layout, and bring-up — purpose-built for rapid embedded prototyping.</p>
-            <div class="project-tags">
-              <span>ESP32</span><span>KiCad</span><span>DIY Fabrication</span><span>Embedded C</span>
+            <span class="project-cat">PCB Design · IoT</span>
+            <h3 class="project-title">Custom ESP32 Dev Board</h3>
+            <p class="project-short">DIY PCB fabrication — full schematic, layout, and bring-up for rapid prototyping.</p>
+            <div class="project-tech">
+              <span>ESP32</span><span>KiCad</span><li>Fabrication</span><span>Embedded C</span>
             </div>
-            <span class="status-chip">Completed</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Freelance -->
-  <section class="section" id="freelance">
-    <div class="container">
-      <div class="section-tag reveal">03</div>
-      <h2 class="section-title reveal">Freelance Projects</h2>
-      <p class="section-subtitle reveal">Client work — delivered end-to-end, from requirement to deployment.</p>
-
-      <div class="freelance-grid">
-        <article class="freelance-card reveal">
-          <div class="freelance-header">
-            <h3>Smart Dashboard for EV Vehicles</h3>
-            <span class="freelance-tag">Freelance</span>
-          </div>
-          <p>Designed and built a smart real-time dashboard for electric vehicles using Raspberry Pi — displaying speed, battery level, motor temperature, and system health on a custom UI. Full hardware and software integration delivered for client.</p>
-          <div class="freelance-tags">
-            <span>Raspberry Pi</span><span>Python</span><span>Custom UI</span><span>EV Sensors</span><span>Real-time Display</span>
-          </div>
-        </article>
-
-        <article class="freelance-card reveal">
-          <div class="freelance-header">
-            <h3>Embedded Flight Controller for Rocket</h3>
-            <span class="freelance-tag">Freelance</span>
-          </div>
-          <p>Custom flight controller firmware for a small-scale rocket — sensor acquisition, real-time stabilisation logic, and actuator control. Built for reliability under high-vibration and time-critical launch conditions.</p>
-          <div class="freelance-tags">
-            <span>Embedded C/C++</span><span>IMU Sensor Fusion</span><span>Real-time Firmware</span><span>Actuation</span>
-          </div>
-        </article>
-
-        <article class="freelance-card reveal">
-          <div class="freelance-header">
-            <h3>PCB Design Mentorship — SIH Groups</h3>
-            <span class="freelance-tag">Mentorship</span>
-          </div>
-          <p>Mentored Smart India Hackathon (SIH) teams on PCB design — guiding schematic creation, component selection, layout best practices, and DFM. Helped multiple groups go from concept to fabrication-ready Gerber files.</p>
-          <div class="freelance-tags">
-            <span>KiCad</span><span>PCB Layout</span><span>Schematic Design</span><span>DFM</span><span>Mentorship</span>
-          </div>
-        </article>
-
-        <article class="freelance-card reveal">
-          <div class="freelance-header">
-            <h3>Small-Scale Embedded Systems — Multiple Clients</h3>
-            <span class="freelance-tag">Freelance</span>
-          </div>
-          <p>Delivered multiple client projects including: obstacle avoiding robot (ultrasonic + IR sensors), voice command elevator system, smoke detection system (MQ sensors + flame sensor), smart water dispenser, and smart car valet system — all using commonly used sensor suites built and deployed end-to-end.</p>
-          <div class="freelance-tags">
-            <span>Arduino / ESP32</span><span>Ultrasonic Sensor</span><span>IR</span><span>MQ Gas Sensors</span><span>Servo / Motor Control</span>
-          </div>
-        </article>
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeProjectModal()"><i data-feather="x"></i></button>
+      <div class="modal-content" id="modalContent">
+        <!-- Populated by JS -->
       </div>
-    </div>
-  </section>
+    </  </div>
+  </div>
 
   <!-- Experience -->
   <section class="section" id="experience">
     <div class="container">
-      <div class="section-tag reveal">04</div>
-      <h2 class="section-title reveal">Experience</h2>
-      <p class="section-subtitle reveal">Professional journey in embedded systems, robotics, and AI development.</p>
+      <div class="section-header reveal">
+        <span class="section-kicker">05</span>
+        <h2 class="section-title">Experience</h2>
+        <p class="section-desc">Professional journey in embedded systems, robotics, and AI development.</p>
+      </div>
 
-      <div class="timeline">
+      <div class="timeline reveal">
+        <div class="timeline-line"></div>
+
         <div class="timeline-item reveal">
-          <span class="timeline-date">Dec 2025 – Feb 2026</span>
           <div class="timeline-dot"></div>
-          <h3>PCB Design Intern</h3>
-          <span class="timeline-org">Defence Forge Industries</span>
-          <span class="timeline-loc">Pune</span>
-          <p>PCB design and R&amp;D for national defence products — schematic, layout, and design-for-manufacture for defence-grade hardware requiring strict reliability standards.</p>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>PCB Design Intern</h3>
+              <span class="timeline-badge">Internship</span>
+            </div>
+            <div class="timeline-org">Defence Forge Industries</div>
+            <div class="timeline-meta">
+              <span><i data-feather="calendar" class="small"></i> Dec 2025 – Feb 2026</span>
+              <span><i data-feather="map-pin" class="small"></i> Pune</span>
+            </div>
+            <p>PCB design and R&D for national defence products — schematic, layout, and design-for-manufacture for defence-grade hardware requiring strict reliability standards.</p>
+            <ul class="timeline-tags">
+              <li>KiCad</li><li>DFM</li><li>Gerber</li><li>Defence Hardware</li>
+            </ul>
+          </div>
         </div>
 
         <div class="timeline-item reveal">
-          <span class="timeline-date">Aug 2024 – Present</span>
           <div class="timeline-dot"></div>
-          <h3>Secretary &amp; Electronics Lead</h3>
-          <span class="timeline-org">MIT ADT Team Volta</span>
-          <span class="timeline-loc">Loni Kalbhor, Pune</span>
-          <p>Leading electronics and programming for MIT ADT's ABU Robocon robotics club. Custom PCB design, embedded circuit development, team management, outsourcing, PR, and sponsorship acquisition.</p>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Secretary & Electronics Lead</h3>
+              <span class="timeline-badge">Leadership</span>
+            </div>
+            <div class="timeline-org">MIT ADT Team Volta</div>
+            <div class="timeline-meta">
+              <span><i data-feather="calendar" class="small"></i> Aug 2024 – Present</span>
+              <span><i data-feather="map-pin" class="small"></i> Loni Kalbhor, Pune</span>
+            </div>
+            <p>Leading electronics and programming for MIT ADT's ABU Robocon robotics club. Custom PCB design, embedded circuit development, team management, outsourcing, PR, and sponsorship acquisition.</p>
+            <ul class="timeline-tags">
+              <li>PCB Design</li><li>Team Leadership</li><li>Sponsorship</li><li>Robocon</li>
+            </ul>
+          </div>
         </div>
 
         <div class="timeline-item reveal">
-          <span class="timeline-date">Jul 2024 – Oct 2024</span>
           <div class="timeline-dot"></div>
-          <h3>AI Developer Intern</h3>
-          <span class="timeline-org">Suhrudh Consultants</span>
-          <span class="timeline-loc">Thane / WFH</span>
-          <p>Built an autonomous company research AI agent using n8n automation, Claude and Perplexity AI APIs, Google Sheets, and Supabase for end-to-end B2B lead generation workflows.</p>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>AI Developer Intern</h3>
+              <span class="timeline-badge">Internship</span>
+            </div>
+            <div class="timeline-org">Suhrudh Consultants</div>
+            <div class="timeline-meta">
+              <span><i data-feather="calendar" class="small"></i> Jul 2024 – Oct 2024</span>
+              <span><i data-feather="map-pin" class="small"></i> Thane / WFH</span>
+            </div>
+            <p>Built an autonomous company research AI agent using n8n automation, Claude and Perplexity AI APIs, Google Sheets, and Supabase for B2B lead generation.</p>
+            <ul class="timeline-tags">
+              <li>n8n</li><li>Claude AI</li><li>Perplexity</li><li>Supabase</li>
+            </ul>
+          </div>
         </div>
 
         <div class="timeline-item reveal">
-          <span class="timeline-date">2023 – Present</span>
           <div class="timeline-dot"></div>
-          <h3>Embedded Systems Freelancer</h3>
-          <span class="timeline-org">Independent</span>
-          <span class="timeline-loc">Pune</span>
-          <p>Delivered embedded hardware and firmware projects for clients — EV dashboards, flight controllers, IoT automation systems, and sensor-based robotics builds. End-to-end ownership from requirement to delivery.</p>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Embedded Systems Freelancer</h3>
+              <span class="timeline-badge">Freelance</span>
+            </div>
+            <div class="timeline-org">Independent</div>
+            <div class="timeline-meta">
+              <span><i data-feather="calendar" class="small"></i> 2023 – Present</span>
+              <span><i data-feather="map-pin" class="small"></i> Pune</span>
+            </div>
+            <p>Delivered embedded hardware and firmware projects for clients — EV dashboards, flight controllers, IoT automation, sensor robotics.</p>
+            <ul class="timeline-tags">
+              <li>EV Dashboard</li><li>Flight Controller</li><li>IoT</li><li>Client Delivery</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Skills -->
-  <section class="section" id="skills">
+  <section class="section section-alt" id="skills">
     <div class="container">
-      <div class="section-tag reveal">05</div>
-      <h2 class="section-title reveal">Skills</h2>
-      <p class="section-subtitle reveal">Hardware, software, and tools I work with daily.</p>
+      <div class="section-header reveal">
+        <span class="section-kicker">06</span>
+        <h2 class="section-title">Skills & Tools</h2>
+        <p class="section-desc">Hardware, software, and soft skills I work with daily.</p>
+      </div>
 
-      <div class="skills-grid">
+      <!-- Radar Chart -->
+      <div class="chart-section reveal">
+        <div class="chart-header">
+          <h3>Skill Proficiency</h3>
+          <p>Self-assessed competency across core domains</p>
+        </div>
+        <div class="chart-container radar-wrapper">
+          <canvas id="skillsRadarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Skill Groups -->
+      <div class="skills-grid reveal">
         <div class="skill-group reveal">
-          <h4><svg viewBox="0 0 24 24"><path d="M12 2L15 8H22L17 12L22 16H15L19 22L12 18L5 22L9 16H2L7 12L2 8H9L12 2Z"/></svg> Hardware</h4>
+          <div class="skill-group-header">
+            <i data-feather="circuit-board"></i>
+            <span>Hardware</span>
+          </div>
           <div class="skill-tags">
-            <span>PCB Design (KiCad)</span><span>PCB Manufacturing</span><span>Embedded Electronics</span><span>MCU Platforms</span><span>ESP32</span><span>STM32</span><span>Raspberry Pi</span><span>Jetson Orin Nano</span>
+            <span>PCB Design (KiCad)</span><span>PCB Manufacturing</span><span>Embedded Electronics</span><span>ESP32</span><span>STM32</span><span>Raspberry Pi</span><span>Jetson Orin Nano</span>
           </div>
         </div>
 
         <div class="skill-group reveal">
-          <h4><svg viewBox="0 0 24 24"><path d="M12 2L15 8H22L17 12L22 16H15L19 22L12 18L5 22L9 16H2L7 12L2 8H9L12 2Z"/></svg> Software</h4>
+          <div class="skill-group-header">
+            <i data-feather="code"></i>
+            <span>Software</span>
+          </div>
           <div class="skill-tags">
             <span>C / C++</span><span>Python</span><span>ROS2</span><span>Machine Learning</span><span>Embedded C</span><span>Firmware</span>
           </div>
         </div>
 
         <div class="skill-group reveal">
-          <h4><svg viewBox="0 0 24 24"><path d="M17 2L17 6H15L12 3L9 6H7L7 2L5 6L3 6L3 10L5 10L5 14L3 14L3 18L5 18L5 22L7 22L7 18L9 18L9 14L11 14L11 18L13 18L13 22L15 22L15 18L17 18L17 14L19 14L19 10L17 10L17 6H19L22 2Z"/></svg> Soft Skills</h4>
+          <div class="skill-group-header">
+            <i data-feather="users"></i>
+            <span>Soft Skills</span>
+          </div>
           <div class="skill-tags">
             <span>Event Management</span><span>Sponsorship / PR</span><span>Team Leadership</span><span>Outsourcing</span><span>Technical Instruction</span>
           </div>
@@ -446,100 +700,95 @@
     </div>
   </section>
 
-  <!-- Leadership -->
-  <section class="section" id="leadership">
-    <div class="container">
-      <div class="section-tag reveal">06</div>
-      <h2 class="section-title reveal">Leadership &amp; Achievements</h2>
-      <p class="section-subtitle reveal">Beyond engineering — organizing, funding, and leading teams.</p>
-
-      <div class="leadership-grid">
-        <div class="leadership-card reveal">
-          <div class="leadership-icon">🚁</div>
-          <h4>Drone Workshop Organiser</h4>
-          <p>Organised and ran drone workshops — handling end-to-end event planning, participant coordination, hardware logistics, and technical instruction delivery.</p>
-        </div>
-        <div class="leadership-card reveal">
-          <div class="leadership-icon">💰</div>
-          <h4>External Funding Raised</h4>
-          <p>Raised external funding for a mini project in 2023–24 through off-campus outreach — pitching, negotiation, and stakeholder management.</p>
-        </div>
-        <div class="leadership-card reveal">
-          <div class="leadership-icon">🤝</div>
-          <h4>Sponsorship Acquisition</h4>
-          <p>Secured sponsorships for Team Volta's Robocon campaigns — identifying partners, drafting proposals, and managing ongoing relationships.</p>
-        </div>
-        <div class="leadership-card reveal">
-          <div class="leadership-icon">🏫</div>
-          <h4>SIH PCB Mentor</h4>
-          <p>Mentored Smart India Hackathon groups on PCB design — schematic to Gerber — helping teams meet competition hardware deadlines.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Contact -->
   <section class="section" id="contact">
     <div class="container">
-      <div class="section-tag reveal">07</div>
-      <h2 class="section-title reveal">Let's work together</h2>
-      <p class="section-subtitle reveal">Open to embedded systems, robotics, PCB design, firmware, AI/ML roles, and freelance projects.</p>
+      <div class="section-header reveal text-center">
+        <span class="section-kicker">07</span>
+        <h2 class="section-title">Let's work together</h2>
+        <p class="section-desc">Open to embedded systems, robotics, PCB design, firmware, AI/ML roles, and freelance projects.</p>
+      </div>
 
-      <div class="contact-wrap reveal">
-        <div class="contact-form">
-          <form id="contactForm">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+      <div class="contact-grid reveal">
+        <div class="contact-form-wrap">
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </div>
             </div>
             <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              <label>Subject</label>
+              <input type="text" name="subject" placeholder="Project inquiry" />
             </div>
             <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Project inquiry" />
+              <label>Message</label>
+              <textarea name="message" placeholder="Tell me about your project..." rows="5" required></textarea>
             </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
           </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon"><i data-feather="check-circle"></i></div>
+            <h3>Message sent!</h3>
+            <p>Thanks for reaching out. I'll get back to you soon.</p>
+          </div>
         </div>
 
-        <div class="contact-info" style="margin-top:30px; text-align:center;">
-          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">Or reach me directly</p>
-          <a href="mailto:siddhanth.kalkonde@yahoo.com" class="contact-chip" style="display:inline-flex; margin:0 8px 8px;">
-            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2L12 10l8-4v8L12 14l-8-4z"/><path d="M12 10L4 6h16l-8 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            siddhanth.kalkonde@yahoo.com
-          </a>
-          <a href="tel:9730029285" class="contact-chip" style="display:inline-flex; margin:0 8px 8px;">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44-2.83 3.76-5.14 6.59-6.59l2.2-.28c.18-.02.36-.04.53-.04a1 1 0 011 1v.28c0 .17.02.34.04.53l.28 2.2c-1.45 2.83-3.76 5.15-6.59 6.59l-2.2.28c-.18.02-.36.04-.53.04a1 1 0 01-1-1v-.28c0-.17-.02-.34-.04-.53l-.28-2.2zM2 4.27l2.28 2.28c-.63 4.46 1.48 8.62 5.39 11.26l3.42 3.42c2.64 3.91 6.8 5.79 11.26 5.39l2.28 2.28c2.33-.42 4.36-2.19 5.54-4.46l-.27-2.28a1 1 0 00-1-1h-.28c-.17 0-.34-.02-.53-.04l-2.2-.28c-4.46-1.43-8.62 1.48-11.26 5.39l-3.42 3.42c-2.64-3.91-5.79-6.8-5.39-11.26l-.28-2.2c0-.18-.04-.36-.04-.53v-.28c0-.42.21-.8.56-1l2.28-2.28C1.51 3.52 3.28 2 5.54 1.58L7.82 3.8c1.18 2.27 3.21 4.04 5.54 4.46l2.2.28c.19.02.36.04.53.04h.28c.42 0 .8.21 1 .56l.27 2.28c-2.33.42-4.36 2.19-5.54 4.46l-2.28-2.28c-1.18-2.27-3.21-4.04-5.54-4.46l-2.28-2.28C4.27 2 2 4.27 2 4.27z"/></svg>
-            +91 9730029285
-          </a>
-          <a href="https://linkedin.com/in/siddhanth-kalkonde" target="_blank" rel="noopener" class="contact-chip" style="display:inline-flex; margin:0 8px 8px;">
-            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268H15v-9c0-1.31-.27-2.59-1.12-3.49 0-2.17 0-4.31-3.3-4.31s-3.3 2.14-3.3 4.31v9h-3v-11c0-1.31-.27-2.59-1.12-3.49 0-2.17 0-4.31-3.3-4.31s-3.3 2.14-3.3 4.31v11h-3v-9c0-2.17 0-4.31 3.3-4.31s3.3 2.14 3.3 4.31v9.817c0-.788.001-1.573.012-2.357 0-2.17 0-4.31 3.3-4.31s3.3 2.14 3.3 4.31v9z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/Siddhanthkalkonde" target="_blank" rel="noopener" class="contact-chip" style="display:inline-flex; margin:0 8px 8px;">
-            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.2 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.195-1.552 3.2-1.23 3.2-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            GitHub
-          </a>
+        <div class="contact-info-wrap">
+          <h3>Get in touch</h3>
+          <p>Prefer to reach me directly? Here are my contact details.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i data-feather="mail"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Email</span>
+              <a href="mailto:siddhanth.kalkonde@yahoo.com">siddhanth.kalkonde@yahoo.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i data-feather="phone"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Phone</span>
+              <a href="tel:9730029285">+91 9730029285</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i data-feather="map-pin"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Location</span>
+              <span>Pune, India</span>
+            </div>
+          </div>
+
+          <div class="contact-social">
+            <a href="mailto:siddhanth.kalkonde@yahoo.com" class="social-link" title="Email"><i data-feather="mail"></i></a>
+            <a href="https://linkedin.com/in/siddhanth-kalkonde" target="_blank" class="social-link" title="LinkedIn"><i data-feather="linkedin"></i></a>
+            <a href="https://github.com/Siddhanthkalkonde" target="_blank" class="social-link" title="GitHub"><i data-feather="github"></i></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer>
+  <footer class="footer">
     <div class="container">
-      <div class="social">
-        <a href="mailto:siddhanth.kalkonde@yahoo.com" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2L12 10l8-4v8L12 14l-8-4z"/><path d="M12 10L4 6h16l-8 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <a href="https://linkedin.com/in/siddhanth-kalkonde" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268H15v-9c0-1.31-.27-2.59-1.12-3.49 0-2.17 0-4.31-3.3-4.31s-3.3 2.14-3.3 4.31v9h-3v-11c0-1.31-.27-2.59-1.12-3.49 0-2.17 0-4.31-3.3-4.31s-3.3 2.14-3.3 4.31v11h-3v-9c0-2.17 0-4.31 3.3-4.31s3.3 2.14 3.3 4.31v9.817c0-.788.001-1.573.012-2.357 0-2.17 0-4.31 3.3-4.31s3.3 2.14 3.3 4.31v9z"/></svg></a>
-        <a href="https://github.com/Siddhanthkalkonde" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.2 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.195-1.552 3.2-1.23 3.2-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.797 24 17.3 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <div class="footer-content">
+        <div class="footer-brand">S<span>K</span></div>
+        <p class="footer-copy">&copy; 2026 Siddhanth Kalkonde. Built with ❤️ for embedded & robotics.</p>
+        <div class="footer-social">
+          <a href="mailto:siddhanth.kalkonde@yahoo.com" class="footer-link"><i data-feather="mail"></i></a>
+          <a href="https://linkedin.com/in/siddhanth-kalkonde" target="_blank" class="footer-link"><i data-feather="linkedin"></i></a>
+          <a href="https://github.com/Siddhanthkalkonde" target="_blank" class="footer-link"><i data-feather="github"></i></a>
+        </div>
       </div>
-      <p>&copy; 2026 Siddhanth Kalkonde. Built with ❤️ for embedded &amp; robotics.</p>
     </div>
   </footer>
 
