@@ -742,163 +742,179 @@
   renderIcons();
 
   // ---- Charts ----
-  // Work Areas Pie Chart
-  const pieCtx = document.getElementById('workPieChart');
-  if (pieCtx) {
-    new Chart(pieCtx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Embedded Systems', 'Robotics', 'PCB Design', 'Machine Learning', 'Firmware & IoT'],
-        datasets: [{
-          data: [35, 25, 20, 12, 8],
-          backgroundColor: ['#333333', '#555555', '#777777', '#999999', '#bbbbbb'],
-          borderWidth: 0,
-          hoverOffset: 20,
-          cutout: '75%'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
-            }
-          }
-        },
-        animation: {
-          animateRotate: true,
-          animateScale: true,
-          duration: 1500
-        }
-      }
-    });
-  }
-
-  // Interests Bar Chart
-  const barCtx = document.getElementById('interestBarChart');
-  if (barCtx) {
-    new Chart(barCtx, {
-      type: 'bar',
-      data: {
-        labels: ['Autonomous Nav', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
-        datasets: [{
-          label: 'Interest Level',
-          data: [90, 85, 80, 75],
-          backgroundColor: ['#777777', '#999999', '#bbbbbb', '#dddddd'],
-          borderRadius: 6,
-          barThickness: 40,
-          maxBarThickness: 40
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        padding: { left: 90, right: 20, top: 20, bottom: 20 },
-        indexAxis: 'y',
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.parsed.x}%`
-            }
-          }
-        },
-        scales: {
-          x: {
-            beginAtZero: true,
-            max: 100,
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#64748b', font: { size: 11 } }
+  if (typeof Chart !== 'undefined') {
+    try {
+      // Work Areas Pie Chart
+      const pieCtx = document.getElementById('workPieChart');
+      if (pieCtx) {
+        new Chart(pieCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Embedded Systems', 'Robotics', 'PCB Design', 'Machine Learning', 'Firmware & IoT'],
+            datasets: [{
+              data: [35, 25, 20, 12, 8],
+              backgroundColor: ['#333333', '#555555', '#777777', '#999999', '#bbbbbb'],
+              borderWidth: 0,
+              hoverOffset: 20,
+              cutout: '75%'
+            }]
           },
-          y: {
-            grid: { display: false },
-            ticks: { color: '#cbd5e1', font: { size: 12, weight: '600' } }
-          }
-        },
-        animation: {
-          duration: 1500,
-          easing: 'easeOutQuart'
-        }
-      }
-    });
-  }
-
-  // Skills Radar Chart
-  const radarCtx = document.getElementById('skillsRadarChart');
-  if (radarCtx) {
-    new Chart(radarCtx, {
-      type: 'radar',
-      data: {
-        labels: ['PCB Design', 'Embedded C/C++', 'Python', 'ROS2', 'Machine Learning', 'Firmware', 'Team Leadership'],
-        datasets: [{
-          label: 'Proficiency',
-          data: [88, 85, 80, 75, 70, 82, 78],
-          fill: true,
-          backgroundColor: 'rgba(255, 255, 255, 0.08)',
-          borderColor: '#888888',
-          pointBackgroundColor: '#888888',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: '#888888',
-          borderWidth: 2,
-          pointRadius: 4,
-          pointHoverRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 21, 36, 0.9)',
-            titleColor: '#fff',
-            bodyColor: '#cbd5e1',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            cornerRadius: 8,
-            padding: 10,
-            displayColors: false,
-            callbacks: {
-              label: (ctx) => `${ctx.parsed.r}%`
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 21, 36, 0.9)',
+                titleColor: '#fff',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(255,255,255,0.1)',
+                borderWidth: 1,
+                cornerRadius: 8,
+                padding: 10,
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
+                }
+              }
+            },
+            animation: {
+              animateRotate: true,
+              animateScale: true,
+              duration: 1500
             }
           }
-        },
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 100,
-            ticks: { display: false },
-            grid: { color: 'rgba(255,255,255,0.08)' },
-            angleLines: { color: 'rgba(255,255,255,0.08)' },
-            pointLabels: { color: '#cbd5e1', font: { size: 11, weight: '600' } }
-          }
-        },
-        animation: {
-          duration: 1500,
-          easing: 'easeOutQuart'
-        }
+        });
       }
-    });
+    } catch (e) {
+      console.error('Pie chart error:', e);
+    }
+
+    try {
+      // Interests Bar Chart
+      const barCtx = document.getElementById('interestBarChart');
+      if (barCtx) {
+        new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Autonomous Nav', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
+            datasets: [{
+              label: 'Interest Level',
+              data: [90, 85, 80, 75],
+              backgroundColor: ['#777777', '#999999', '#bbbbbb', '#dddddd'],
+              borderRadius: 6,
+              barThickness: 40,
+              maxBarThickness: 40
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            padding: { left: 90, right: 20, top: 20, bottom: 20 },
+            indexAxis: 'y',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 21, 36, 0.9)',
+                titleColor: '#fff',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(255,255,255,0.1)',
+                borderWidth: 1,
+                cornerRadius: 8,
+                padding: 10,
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => `${ctx.parsed.x}%`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: 'rgba(255,255,255,0.05)' },
+                ticks: { color: '#64748b', font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: '#cbd5e1', font: { size: 12, weight: '600' } }
+              }
+            },
+            animation: {
+              duration: 1500,
+              easing: 'easeOutQuart'
+            }
+          }
+        });
+      }
+    } catch (e) {
+      console.error('Bar chart error:', e);
+    }
+
+    try {
+      // Skills Radar Chart
+      const radarCtx = document.getElementById('skillsRadarChart');
+      if (radarCtx) {
+        new Chart(radarCtx, {
+          type: 'radar',
+          data: {
+            labels: ['PCB Design', 'Embedded C/C++', 'Python', 'ROS2', 'Machine Learning', 'Firmware', 'Team Leadership'],
+            datasets: [{
+              label: 'Proficiency',
+              data: [88, 85, 80, 75, 70, 82, 78],
+              fill: true,
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              borderColor: '#888888',
+              pointBackgroundColor: '#888888',
+              pointBorderColor: '#fff',
+              pointHoverBackgroundColor: '#fff',
+              pointHoverBorderColor: '#888888',
+              borderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 21, 36, 0.9)',
+                titleColor: '#fff',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(255,255,255,0.1)',
+                borderWidth: 1,
+                cornerRadius: 8,
+                padding: 10,
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => `${ctx.parsed.r}%`
+                }
+              }
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { display: false },
+                grid: { color: 'rgba(255,255,255,0.08)' },
+                angleLines: { color: 'rgba(255,255,255,0.08)' },
+                pointLabels: { color: '#cbd5e1', font: { size: 11, weight: '600' } }
+              }
+            },
+            animation: {
+              duration: 1500,
+              easing: 'easeOutQuart'
+            }
+          }
+        });
+      }
+    } catch (e) {
+      console.error('Radar chart error:', e);
+    }
+  } else {
+    console.warn('Chart.js not loaded - charts will not display');
   }
 
   // ---- Smooth scroll for anchor links ----
