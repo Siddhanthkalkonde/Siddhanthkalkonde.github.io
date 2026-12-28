@@ -742,7 +742,13 @@
   renderIcons();
 
   // ---- Charts ----
+  const chartStatus = document.createElement('div');
+  chartStatus.style.cssText = 'position:fixed;bottom:10px;left:10px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:10px;font-family:monospace;font-size:12px;z-index:9999;';
+  chartStatus.id = 'chartStatus';
+  document.body.appendChild(chartStatus);
+
   if (typeof Chart !== 'undefined') {
+    chartStatus.textContent = 'Chart.js loaded - rendering charts...';
     try {
       // Work Areas Pie Chart
       const pieCtx = document.getElementById('workPieChart');
@@ -788,7 +794,11 @@
       }
     } catch (e) {
       console.error('Pie chart error:', e);
+      chartStatus.textContent = 'Pie chart error - check console';
+      chartStatus.style.color = 'var(--danger)';
     }
+
+    chartStatus.textContent = 'Pie chart rendered';
 
     try {
       // Interests Bar Chart
@@ -849,6 +859,8 @@
       }
     } catch (e) {
       console.error('Bar chart error:', e);
+      chartStatus.textContent = 'Bar chart error - check console';
+      chartStatus.style.color = 'var(--danger)';
     }
 
     try {
@@ -912,10 +924,17 @@
       }
     } catch (e) {
       console.error('Radar chart error:', e);
+      chartStatus.textContent = 'Chart error - check console';
+      chartStatus.style.color = 'var(--danger)';
     }
   } else {
     console.warn('Chart.js not loaded - charts will not display');
+    chartStatus.textContent = 'Chart.js not loaded - check network';
+    chartStatus.style.color = 'var(--danger)';
   }
+
+  chartStatus.textContent = 'Charts ready';
+  setTimeout(() => { chartStatus.style.display = 'none'; }, 3000);
 
   // ---- Smooth scroll for anchor links ----
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
