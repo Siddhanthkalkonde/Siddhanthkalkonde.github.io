@@ -5,130 +5,7 @@
 (function () {
   'use strict';
 
-  // ---- ASCII Background ----
-  try {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const asciiCanvas = document.getElementById('ascii-bg');
-    let width, height, cols, rows, chars, mouseX = -1000, mouseY = -1000;
-    let clickX = -1000, clickY = -1000, clickTime = 0;
-    let isHovering = false;
-    let currentRadius = 50;
-    const targetRadiusIdle = 50;
-    const targetRadiusHover = 110;
-
-    const charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
-    const fontSize = 14;
-
-    function resizeAscii() {
-      if (!asciiCanvas) return;
-      width = asciiCanvas.width = window.innerWidth;
-      height = asciiCanvas.height = window.innerHeight;
-      cols = Math.floor(width / fontSize);
-      rows = Math.floor(height / fontSize);
-      chars = [];
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          chars.push({
-            x: c * fontSize + fontSize / 2,
-            y: r * fontSize + fontSize / 2,
-            base: charSet[Math.floor(Math.random() * charSet.length)],
-            offset: Math.random() * Math.PI * 2,
-            brightness: 0.2 + Math.random() * 0.3
-          });
-        }
-      }
-    }
-
-    function updateHoverState(e) {
-      const target = e.target.closest('a, button, .project-card, .btn, .filter-btn, .social-link, .work-card, .interest-card, .nav-links a');
-      isHovering = !!target;
-    }
-
-    if (asciiCanvas) {
-      window.addEventListener('resize', resizeAscii);
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      });
-      window.addEventListener('mouseover', updateHoverState, true);
-      window.addEventListener('mouseout', updateHoverState, true);
-      window.addEventListener('click', (e) => {
-        clickX = e.clientX;
-        clickY = e.clientY;
-        clickTime = Date.now();
-      });
-
-      resizeAscii();
-
-      function drawAscii() {
-        if (!asciiCanvas) return;
-        if (reducedMotion) {
-          const ctx = asciiCanvas.getContext('2d');
-          ctx.clearRect(0, 0, width, height);
-          ctx.fillStyle = '#333333';
-          ctx.font = fontSize + 'px monospace';
-          chars.forEach(ch => {
-            ctx.globalAlpha = ch.brightness;
-            ctx.fillText(ch.base, ch.x, ch.y);
-          });
-          return;
-        }
-        const ctx = asciiCanvas.getContext('2d');
-        ctx.clearRect(0, 0, width, height);
-        ctx.font = fontSize + 'px monospace';
-        const time = Date.now() * 0.001;
-
-        const targetRadius = isHovering ? targetRadiusHover : targetRadiusIdle;
-        currentRadius += (targetRadius - currentRadius) * 0.1;
-
-        chars.forEach(ch => {
-          const wave = Math.sin(time * 0.5 + ch.offset) * 6;
-          const drawX = ch.x + wave;
-          const drawY = ch.y + Math.cos(time * 0.3 + ch.offset) * 3;
-
-          const dx = mouseX - drawX;
-          const dy = mouseY - drawY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          const ripple = Date.now() - clickTime;
-          const rdx = clickX - drawX;
-          const rdy = clickY - drawY;
-          const rdist = Math.sqrt(rdx * rdx + rdy * rdy);
-          const rippleActive = ripple < 800 && rdist < ripple * 0.9 + 100;
-
-          const onCircle = Math.abs(dist - currentRadius) < fontSize * 1.2;
-
-          let brightness = ch.brightness;
-          let char = ch.base;
-          let color = '#666666';
-
-          if (rippleActive) {
-            brightness = 0.3 + 0.7 * (1 - ripple / 800);
-            char = charSet[Math.floor(Math.random() * charSet.length)];
-            color = '#ffffff';
-          } else if (onCircle) {
-            brightness = 0.8 + 0.2 * Math.sin(time * 3);
-            char = charSet[Math.floor(Math.random() * charSet.length)];
-            color = '#ffffff';
-          } else if (dist < 160) {
-            brightness = 0.6 + 0.4 * (1 - dist / 160);
-            char = dist < 80 ? charSet[Math.floor(Math.random() * charSet.length)] : ch.base;
-            color = '#ffffff';
-          }
-
-          ctx.globalAlpha = Math.min(1, brightness);
-          ctx.fillStyle = color;
-          ctx.fillText(char, drawX, drawY);
-        });
-
-        requestAnimationFrame(drawAscii);
-      }
-
-      drawAscii();
-    }
-  } catch (e) {
-    console.error('ASCII background error:', e);
-  }
+  // The page background now uses the static ASCII portrait in the HTML.
 
   // ---- Navigation ----
   const nav = document.getElementById('nav');
@@ -593,8 +470,8 @@
     modalContent.innerHTML = `
       <div class="project-modal-header">
         <div class="project-modal-thumb">
-          <div id="modalImgWrap" style="position:relative;width:100%;height:200px;overflow:hidden;border-radius:var(--radius);background:var(--surface-elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">
-            <img id="modalImg" src="" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.modal-img-fallback').style.display='flex';" />
+          <div id="modalImgWrap" style="position:relative;width:100%;height:200px;overflow:hidden;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;">
+            <img id="modalImg" src="data:," alt="${p.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.modal-img-fallback').style.display='flex';" />
             <div class="modal-img-fallback" style="display:none;color:var(--text-muted);font-size:48px;">
               <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
             </div>
@@ -610,7 +487,7 @@
         </div>
       </div>
       <p style="color:var(--text-dim);line-height:1.8;margin-bottom:24px;">${p.description}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+      <div class="modal-details">
         <div class="detail-group">
           <h4 style="font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--accent);">Key Details</h4>
           <ul>${detailsItems}</ul>
@@ -657,41 +534,6 @@
     }
   });
 
-  // ---- Contact Form ----
-  const contactForm = document.getElementById('contactForm');
-  const formSuccess = document.getElementById('formSuccess');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const formAction = contactForm.getAttribute('action');
-      const originalText = btn.textContent;
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
-      const formData = new FormData(contactForm);
-      try {
-        const response = await fetch(formAction, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (response.ok) {
-          contactForm.style.display = 'none';
-          formSuccess.style.display = 'block';
-        } else {
-          throw new Error('Form submission failed');
-        }
-      } catch (err) {
-        btn.textContent = 'Failed — try again';
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.disabled = false;
-        }, 2000);
-      }
-    });
-  }
-
   // ---- Inline SVG Icon System ----
   const ICON_PATHS = {
     cpu: 'M17 2L17 6H15L12 3L9 6H7L7 2L5 6L3 6L3 10L5 10L5 14L3 14L3 18L5 18L5 22L7 22L7 18L9 18L9 14L11 14L11 18L13 18L13 22L15 22L15 18L17 18L17 14L19 14L19 10L17 10L17 6H19L22 2Z',
@@ -700,6 +542,7 @@
     'git-branch': 'M18 18v3a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3m4-6v3m0 0V9a6 6 0 01-6-6V3m6 6v3a2 2 0 01-2 2H9a2 2 0 01-2-2V9a6 6 0 016-6v3m-6 0v3a2 2 0 002 2V9a2 2 0 002-2zm0-3V3m0 0v6',
     layers: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
     'map-pin': 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z',
+    calendar: 'M16 2v4M8 2v4M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM3 10h18',
     'bar-chart-2': 'M18 3v16M6 17v6M12 11v13M3 7v16',
     zap: 'M13 2L3 14h9l-1 8 10-12h9l1-8',
     send: 'M15.55 5.55L19 22l-6-6-7-3-3-7-3-7-3-3-6-6L22 19l-3.45-3.45',
@@ -742,13 +585,7 @@
   renderIcons();
 
   // ---- Charts ----
-  const chartStatus = document.createElement('div');
-  chartStatus.style.cssText = 'position:fixed;bottom:10px;left:10px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:10px;font-family:monospace;font-size:12px;z-index:9999;';
-  chartStatus.id = 'chartStatus';
-  document.body.appendChild(chartStatus);
-
   if (typeof Chart !== 'undefined') {
-    chartStatus.textContent = 'Chart.js loaded - rendering charts...';
     try {
       // Work Areas Pie Chart
       const pieCtx = document.getElementById('workPieChart');
@@ -794,11 +631,7 @@
       }
     } catch (e) {
       console.error('Pie chart error:', e);
-      chartStatus.textContent = 'Pie chart error - check console';
-      chartStatus.style.color = 'var(--danger)';
     }
-
-    chartStatus.textContent = 'Pie chart rendered';
 
     try {
       // Interests Bar Chart
@@ -859,8 +692,6 @@
       }
     } catch (e) {
       console.error('Bar chart error:', e);
-      chartStatus.textContent = 'Bar chart error - check console';
-      chartStatus.style.color = 'var(--danger)';
     }
 
     try {
@@ -924,22 +755,17 @@
       }
     } catch (e) {
       console.error('Radar chart error:', e);
-      chartStatus.textContent = 'Chart error - check console';
-      chartStatus.style.color = 'var(--danger)';
     }
   } else {
     console.warn('Chart.js not loaded - charts will not display');
-    chartStatus.textContent = 'Chart.js not loaded - check network';
-    chartStatus.style.color = 'var(--danger)';
   }
-
-  chartStatus.textContent = 'Charts ready';
-  setTimeout(() => { chartStatus.style.display = 'none'; }, 3000);
 
   // ---- Smooth scroll for anchor links ----
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         window.scrollTo({
@@ -951,3 +777,4 @@
   });
 
 })();
+
