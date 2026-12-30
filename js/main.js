@@ -722,12 +722,13 @@
   // ---- Charts ----
   if (typeof Chart !== 'undefined') {
     const chartFactories = {};
+    const chartInstances = {};
 
     chartFactories.workPieChart = function () {
       // Work Areas Pie Chart
       const pieCtx = document.getElementById('workPieChart');
       if (pieCtx) {
-        new Chart(pieCtx, {
+        chartInstances.workPieChart = new Chart(pieCtx, {
           type: 'doughnut',
           data: {
             labels: ['Embedded Systems', 'Robotics', 'PCB Design', 'Machine Learning', 'Firmware & IoT'],
@@ -772,7 +773,7 @@
       // Interests Bar Chart
       const barCtx = document.getElementById('interestBarChart');
       if (barCtx) {
-        new Chart(barCtx, {
+        chartInstances.interestBarChart = new Chart(barCtx, {
           type: 'bar',
           data: {
             labels: ['Autonomous Nav', 'Embedded ML', 'Flight Systems', 'Agri-Tech'],
@@ -831,7 +832,7 @@
       // Skills Radar Chart
       const radarCtx = document.getElementById('skillsRadarChart');
       if (radarCtx) {
-        new Chart(radarCtx, {
+        chartInstances.skillsRadarChart = new Chart(radarCtx, {
           type: 'radar',
           data: {
             labels: ['PCB Design', 'Embedded C/C++', 'Python', 'ROS2', 'Machine Learning', 'Firmware', 'Team Leadership'],
@@ -895,8 +896,7 @@
 
     const makeChart = (canvas) => {
       const factory = chartFactories[canvas.id];
-      if (!factory || canvas.dataset.chartReady) return;
-      canvas.dataset.chartReady = '1';
+      if (!factory || chartInstances[canvas.id]) return;
       try {
         factory();
       } catch (e) {
@@ -904,19 +904,29 @@
       }
     };
 
+    const destroyChart = (canvas) => {
+      const instance = chartInstances[canvas.id];
+      if (!instance) return;
+      try {
+        instance.destroy();
+      } catch (e) {
+        /* instance already gone */
+      }
+      delete chartInstances[canvas.id];
+    };
+
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       chartCanvases.forEach((canvas) => makeChart(canvas));
     } else {
+      // Re-create + re-animate each chart every time it re-enters the viewport
       const chartObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              makeChart(entry.target);
-              chartObserver.unobserve(entry.target);
-            }
+            if (entry.isIntersecting) makeChart(entry.target);
+            else destroyChart(entry.target);
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0 }
       );
       chartCanvases.forEach((canvas) => chartObserver.observe(canvas));
     }
