@@ -7,6 +7,25 @@
 
   // The page background now uses the static ASCII portrait in the HTML.
 
+  // ---- Motion preference + Lenis inertia smooth scroll (feature G) ----
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+
+  if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+    try {
+      lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
+      const lenisRaf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(lenisRaf);
+      };
+      requestAnimationFrame(lenisRaf);
+      document.documentElement.classList.add('lenis-active');
+    } catch (e) {
+      lenis = null;
+      console.warn('Lenis smooth scroll unavailable:', e);
+    }
+  }
+
   // ---- Navigation ----
   const nav = document.getElementById('nav');
   const navToggle = document.getElementById('navToggle');
@@ -21,15 +40,27 @@
   });
 
   if (navToggle && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+    };
+
     navToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (lenis) {
+        if (isOpen) lenis.stop();
+        else lenis.start();
+      }
     });
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu();
     });
   }
 
@@ -57,6 +88,49 @@
 
   window.addEventListener('scroll', setActiveNav);
   window.addEventListener('load', setActiveNav);
+
+  // ---- B: terminal HUD readout + scroll progress hairline ----
+  const hudStage = document.getElementById('hudStage');
+  const hudScroll = document.getElementById('hudScroll');
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const sectionList = Array.from(sections);
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function updateHud() {
+    const scrollY = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((scrollY / maxScroll) * 100))) : 0;
+
+    if (hudScroll) hudScroll.textContent = `Scroll ${String(pct).padStart(3, '0')}%`;
+    if (scrollProgressBar) scrollProgressBar.style.width = pct + '%';
+
+    if (hudStage && sectionList.length) {
+      let current = sectionList[0];
+      sectionList.forEach((section) => {
+        if (scrollY >= section.offsetTop - 140) current = section;
+      });
+      const idx = sectionList.indexOf(current) + 1;
+      const name = (current.id || 'home').toUpperCase().replace(/-/g, ' ');
+      hudStage.textContent = `Stage ${pad2(idx)}/${pad2(sectionList.length)} :: ${name}`;
+    }
+  }
+
+  let hudTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!hudTicking) {
+        hudTicking = true;
+        requestAnimationFrame(() => {
+          updateHud();
+          hudTicking = false;
+        });
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateHud);
+  updateHud();
 
   // ---- Counters ----
   function initCounters() {
@@ -146,8 +220,69 @@
           card.style.display = 'none';
         }
       });
+
+      // A: resync the sticky preview to the first visible card
+      const firstVisible = Array.prototype.findIndex.call(projectCards, (c) => c.style.display !== 'none');
+      if (firstVisible > -1 && previewState && setPreview) {
+        previewState.active = -1;
+        setPreview(firstVisible);
+      }
     });
   });
+
+  // ---- A: sticky project showcase preview pane ----
+  const projectPreview = document.getElementById('projectPreview');
+  const previewFramesEl = document.getElementById('previewFrames');
+  const previewFrameEl = document.getElementById('previewFrame');
+  const previewTitleEl = document.getElementById('previewTitle');
+  const previewState = projectPreview && previewFramesEl ? { total: projectCards.length, active: -1, frames: [] } : null;
+
+  function setPreview(index) {
+    if (!previewState || index < 0 || index >= previewState.total || index === previewState.active) return;
+    previewState.active = index;
+    previewState.frames.forEach((frame, i) => frame.classList.toggle('is-on', i === index));
+    projectCards.forEach((card, i) => card.classList.toggle('is-preview', i === index));
+    const title = projectCards[index].querySelector('.project-title');
+    if (previewFrameEl) previewFrameEl.textContent = `Frame ${pad2(index + 1)}/${pad2(previewState.total)}`;
+    if (previewTitleEl) previewTitleEl.textContent = title ? title.textContent.trim() : '';
+  }
+
+  if (previewState) {
+    projectCards.forEach((card) => {
+      const img = card.querySelector('.project-img-wrap img');
+      const src = img ? img.getAttribute('src') : '';
+      let frame;
+      if (src && src.indexOf('data:') !== 0) {
+        frame = document.createElement('img');
+        frame.src = src;
+        frame.alt = '';
+        frame.loading = 'lazy';
+        frame.addEventListener('error', () => frame.remove());
+      } else {
+        frame = document.createElement('div');
+        frame.className = 'preview-blank';
+      }
+      previewFramesEl.appendChild(frame);
+      previewState.frames.push(frame);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const previewObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Array.prototype.indexOf.call(projectCards, entry.target);
+              if (idx > -1) setPreview(idx);
+            }
+          });
+        },
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      );
+      projectCards.forEach((card) => previewObserver.observe(card));
+    }
+
+    setPreview(0);
+  }
 
   // ---- Project Modal Data ----
   const projectData = {
@@ -586,7 +721,9 @@
 
   // ---- Charts ----
   if (typeof Chart !== 'undefined') {
-    try {
+    const chartFactories = {};
+
+    chartFactories.workPieChart = function () {
       // Work Areas Pie Chart
       const pieCtx = document.getElementById('workPieChart');
       if (pieCtx) {
@@ -629,11 +766,9 @@
           }
         });
       }
-    } catch (e) {
-      console.error('Pie chart error:', e);
-    }
+    };
 
-    try {
+    chartFactories.interestBarChart = function () {
       // Interests Bar Chart
       const barCtx = document.getElementById('interestBarChart');
       if (barCtx) {
@@ -690,11 +825,9 @@
           }
         });
       }
-    } catch (e) {
-      console.error('Bar chart error:', e);
-    }
+    };
 
-    try {
+    chartFactories.skillsRadarChart = function () {
       // Skills Radar Chart
       const radarCtx = document.getElementById('skillsRadarChart');
       if (radarCtx) {
@@ -753,8 +886,39 @@
           }
         });
       }
-    } catch (e) {
-      console.error('Radar chart error:', e);
+    };
+
+    // I: create each chart only when it scrolls into view
+    const chartCanvases = Object.keys(chartFactories)
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const makeChart = (canvas) => {
+      const factory = chartFactories[canvas.id];
+      if (!factory || canvas.dataset.chartReady) return;
+      canvas.dataset.chartReady = '1';
+      try {
+        factory();
+      } catch (e) {
+        console.error(`${canvas.id} chart error:`, e);
+      }
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      chartCanvases.forEach((canvas) => makeChart(canvas));
+    } else {
+      const chartObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              makeChart(entry.target);
+              chartObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      chartCanvases.forEach((canvas) => chartObserver.observe(canvas));
     }
   } else {
     console.warn('Chart.js not loaded - charts will not display');
@@ -768,10 +932,14 @@
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        window.scrollTo({
-          top: target.offsetTop - 80,
-          behavior: 'smooth'
-        });
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -80, duration: 1.3 });
+        } else {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          });
+        }
       }
     });
   });

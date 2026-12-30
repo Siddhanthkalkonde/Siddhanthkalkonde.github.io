@@ -40,7 +40,8 @@ body {
   color: var(--text-dim);
   font-family: var(--font-sans);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: hidden; /* fallback: prevents horizontal scroll */
+  overflow-x: clip; /* clip keeps body from becoming a scroll container (breaks position: sticky) */
 }
 
 /* Keep page content above the fixed ASCII portrait background. */
@@ -1833,3 +1834,348 @@ h1, h2, h3, h4 {
   }
 }
 
+
+/* ==========================================================================
+   APRUMO-inspired interactions (A, B, C, D, G, I)
+   ========================================================================== */
+
+/* ---- G: Lenis inertia smooth scrolling ---- */
+html.lenis-active {
+  scroll-behavior: auto;
+}
+
+/* ---- B: terminal HUD readout (fixed corner) ---- */
+.hud {
+  position: fixed;
+  left: 22px;
+  bottom: 18px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud .hud-dim {
+  color: #4a4a4a;
+}
+
+/* ---- B: scroll progress hairline under the nav ---- */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+}
+
+/* ---- D: full-screen numbered menu (mobile) ---- */
+.nav-num,
+.menu-foot {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* backdrop-filter would trap position:fixed descendants inside .nav */
+  .nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav-links {
+    inset: 0;
+    background: #000000;
+    border-left: none;
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    justify-content: center;
+    align-items: stretch;
+    padding: 96px 34px 40px;
+    gap: 4px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  .nav-links.open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    padding: 7px 0;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-num {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: #555555;
+  }
+
+  .menu-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #555555;
+    text-align: left;
+  }
+}
+
+/* ---- C: portrait callout tags with leader lines ---- */
+.hero-callout {
+  position: absolute;
+  display: flex;
+  flex-direction: row-reverse; /* dot/line point right toward the portrait */
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.hero-callout-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.hero-callout-line {
+  flex: none;
+  width: 40px;
+  height: 1px;
+  background: #4a4a4a;
+}
+
+.hero-callout-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 9px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+  white-space: nowrap;
+}
+
+.hero-callout-label em {
+  font-style: normal;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: #5a5a5a;
+}
+
+.hero-visual.reveal.active .hero-callout {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.callout-a {
+  top: 30px;
+  left: 0;
+  transform: translateX(-14px);
+  transition-delay: 0.25s;
+}
+
+.callout-b {
+  top: 44%;
+  right: -18px;
+  flex-direction: row; /* dot/line point left toward the portrait */
+  transform: translateX(14px);
+  transition-delay: 0.45s;
+}
+
+.callout-b .hero-callout-label {
+  padding-right: 0;
+  padding-left: 9px;
+  text-align: left;
+}
+
+.callout-c {
+  bottom: 150px;
+  left: 0;
+  transform: translateX(-14px);
+  transition-delay: 0.65s;
+}
+
+@media (max-width: 999px) {
+  .hero-callout {
+    display: none;
+  }
+}
+
+/* ---- A: sticky project showcase (desktop >= 1000px) ---- */
+.projects-layout {
+  display: grid;
+  gap: 30px;
+}
+
+.project-preview {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .projects-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 40px;
+  }
+
+  .project-preview {
+    display: block;
+    position: sticky;
+    top: 110px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .preview-frames {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #000000;
+  }
+
+  .preview-frames img,
+  .preview-frames .preview-blank {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .preview-frames img.is-on,
+  .preview-frames .preview-blank.is-on {
+    opacity: 1;
+  }
+
+  .preview-readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b6b6b;
+  }
+
+  .preview-readout span:last-child {
+    color: #a3a3a3;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  /* compact horizontal card rows */
+  .project-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .project-card.is-preview {
+    border-color: #ffffff;
+  }
+
+  .project-thumb {
+    width: 40%;
+    height: auto;
+    min-height: 170px;
+    flex: none;
+  }
+
+  .project-body {
+    padding: 20px 22px;
+  }
+
+  .project-short {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ---- reduced-motion / no-JS-friendly fallbacks for the new features ---- */
+@media (prefers-reduced-motion: reduce) {
+  html.lenis-active {
+    scroll-behavior: auto;
+  }
+
+  .hero-callout {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-links {
+    transition: none;
+  }
+
+  .preview-frames img,
+  .preview-frames .preview-blank {
+    transition: none;
+  }
+
+  .scroll-progress span {
+    transition: none;
+  }
+}

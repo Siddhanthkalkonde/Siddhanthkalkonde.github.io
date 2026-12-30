@@ -9,6 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000000'/%3E%3Cpath d='M30 30 L70 30 L50 70 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <!-- Chart.js for interactive charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lenis inertia smooth scrolling (feature G) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 </head>
 <body>
 
@@ -251,17 +253,29 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" data-i="navHome">Home</a></li>
-        <li><a href="#about" data-i="navAbout">About</a></li>
-        <li><a href="#work-areas" data-i="navWork">Work Areas</a></li>
-        <li><a href="#interests" data-i="navInterests">Interests</a></li>
-        <li><a href="#projects" data-i="navProjects">Projects</a></li>
-        <li><a href="#experience" data-i="navExperience">Experience</a></li>
-        <li><a href="#skills" data-i="navSkills">Skills</a></li>
-        <li><a href="#contact" data-i="navContact">Contact</a></li>
+        <li><a href="#home" data-i="navHome"><span class="nav-num" aria-hidden="true">01</span>Home</a></li>
+        <li><a href="#about" data-i="navAbout"><span class="nav-num" aria-hidden="true">02</span>About</a></li>
+        <li><a href="#work-areas" data-i="navWork"><span class="nav-num" aria-hidden="true">03</span>Work Areas</a></li>
+        <li><a href="#interests" data-i="navInterests"><span class="nav-num" aria-hidden="true">04</span>Interests</a></li>
+        <li><a href="#projects" data-i="navProjects"><span class="nav-num" aria-hidden="true">05</span>Projects</a></li>
+        <li><a href="#experience" data-i="navExperience"><span class="nav-num" aria-hidden="true">06</span>Experience</a></li>
+        <li><a href="#skills" data-i="navSkills"><span class="nav-num" aria-hidden="true">07</span>Skills</a></li>
+        <li><a href="#contact" data-i="navContact"><span class="nav-num" aria-hidden="true">08</span>Contact</a></li>
+        <li class="menu-foot" aria-hidden="true">
+          <span>Siddhanth Kalkonde &middot; Portfolio 2026</span>
+          <span>Pune, India &middot; Embedded Systems</span>
+        </li>
       </ul>
     </div>
+    <!-- B: scroll progress hairline -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
   </nav>
+
+  <!-- B: terminal HUD readout -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <span class="hud-line" id="hudStage">Stage 01/08 :: Home</span>
+    <span class="hud-line hud-dim" id="hudScroll">Scroll 000%</span>
+  </div>
 
   <!-- Hero -->
   <section class="hero" id="home">
@@ -316,6 +330,23 @@
       </div>
 
       <div class="hero-visual reveal" style="transition-delay: 0.7s;">
+        <!-- C: portrait callout tags with leader lines -->
+        <div class="hero-callout callout-a">
+          <span class="hero-callout-dot"></span>
+          <span class="hero-callout-line"></span>
+          <span class="hero-callout-label">Team Volta<em>Robocon &middot; Secretary</em></span>
+        </div>
+        <div class="hero-callout callout-b">
+          <span class="hero-callout-dot"></span>
+          <span class="hero-callout-line"></span>
+          <span class="hero-callout-label">Defence Forge<em>PCB Design Intern</em></span>
+        </div>
+        <div class="hero-callout callout-c">
+          <span class="hero-callout-dot"></span>
+          <span class="hero-callout-line"></span>
+          <span class="hero-callout-label">Pune, IN<em>Embedded Systems</em></span>
+        </div>
+
         <div class="avatar-container">
           <div class="avatar-ring outer"></div>
           <div class="avatar-ring inner"></div>
@@ -596,7 +627,17 @@
         <button class="filter-btn" data-filter="iot">IoT</button>
       </div>
 
-      <div class="projects-grid" id="projectsGrid">
+      <!-- A: sticky preview pane (desktop) + card list -->
+      <div class="projects-layout">
+        <aside class="project-preview" id="projectPreview" aria-hidden="true">
+          <div class="preview-frames" id="previewFrames"></div>
+          <div class="preview-readout">
+            <span id="previewFrame">Frame 00/00</span>
+            <span id="previewTitle">&mdash;</span>
+          </div>
+        </aside>
+
+        <div class="projects-grid" id="projectsGrid">
         <!-- Project 1 -->
         <article class="project-card reveal" data-category="robotics ml">
           <div class="project-thumb">
@@ -884,6 +925,7 @@
             </div>
           </div>
         </article>
+        </div>
       </div>
     </div>
   </section>
