@@ -311,7 +311,7 @@
 
         <div class="hero-stats reveal" style="transition-delay: 0.6s;">
           <div class="stat-item">
-            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-number" data-target="14">0</div>
             <div class="stat-label">Projects Built</div>
           </div>
           <div class="stat-item">
@@ -394,7 +394,7 @@
               <div class="about-stat-label">Skills Mastered</div>
             </div>
             <div class="about-stat">
-              <div class="about-stat-number">12+</div>
+              <div class="about-stat-number">14+</div>
               <div class="about-stat-label">Projects Delivered</div>
             </div>
             <div class="about-stat">
@@ -921,6 +921,54 @@
             <p class="project-short">H-bridge motor driver boards for brushed and brushless DC motors with gate drivers, current limiting, and over-temperature protection.</p>
             <div class="project-tech">
               <span>Motor Drivers</span><span>H-Bridge</span><span>Gate Drivers</span><span>Power Electronics</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 13: LLM from Scratch -->
+        <article class="project-card reveal" data-category="ml">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-completed">Completed</span>
+              <button class="project-detail-btn" onclick="openProjectModal(13)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj13Img" src="data:," alt="LLM from Scratch" onerror="this.style.display='none'; const fallback=this.parentElement.querySelector('.project-img-fallback'); if(fallback) fallback.style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="cpu"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Machine Learning · Applied AI</span>
+            <h3 class="project-title">LLM Built from Scratch</h3>
+            <p class="project-short">A large language model implemented from the ground up — architecture, math and custom weights derived from first principles, trained entirely on a local PC, then self-hosted on Vercel.</p>
+            <div class="project-tech">
+              <span>From-Scratch LLM</span><span>Custom Weights</span><span>Pure Mathematics</span><span>Local Training</span><span>Vercel</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 14: FlyWire Connectome Bot -->
+        <article class="project-card reveal" data-category="robotics">
+          <div class="project-thumb">
+            <div class="project-overlay">
+              <span class="project-badge status-inprogress">In Progress</span>
+              <button class="project-detail-btn" onclick="openProjectModal(14)">View Details <i data-feather="arrow-right"></i></button>
+            </div>
+            <div class="project-img-wrap">
+              <img id="proj14Img" src="data:," alt="FlyWire Connectome Bot" onerror="this.style.display='none'; const fallback=this.parentElement.querySelector('.project-img-fallback'); if(fallback) fallback.style.display='flex';" />
+              <div class="project-img-fallback">
+                <div class="project-img-icon"><i data-feather="git-branch"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Robotics · Connectomics · Neuromorphic</span>
+            <h3 class="project-title">FlyWire Connectome → Differential Bot</h3>
+            <p class="project-short">Experimental pipeline driving a differential-drive robot with neural circuits from the FlyWire fruit-fly brain connectome — translating synaptic graph structure into locomotion and steering control.</p>
+            <div class="project-tech">
+              <span>FlyWire Connectome</span><span>Drosophila Brain</span><span>Differential Drive</span><span>Neuromorphic Control</span>
             </div>
           </div>
         </article>

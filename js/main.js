@@ -585,6 +585,56 @@
         'Thermal management',
         'Compact PCB form factor'
       ]
+    },
+    13: {
+      title: 'LLM Built from Scratch',
+      category: 'Machine Learning · Applied AI',
+      status: 'Completed',
+      statusClass: 'status-completed',
+      imageId: 'proj13Img',
+      description:
+        'A large language model built completely from scratch — no pretrained checkpoints, no borrowed weights. The architecture and training pipeline were derived from first-principles mathematics, with custom weights produced by training the model entirely on a local PC. Once trained, the model was packaged and self-hosted on Vercel as a live, queryable endpoint.',
+      details: [
+        { label: 'Approach', value: 'Built from scratch — no pretrained weights' },
+        { label: 'Weights', value: 'Custom, derived from pure mathematics' },
+        { label: 'Training', value: 'Fully local on a personal workstation' },
+        { label: 'Pipeline', value: 'First-principles math, hand-derived updates' },
+        { label: 'Deployment', value: 'Self-hosted on Vercel' },
+        { label: 'Status', value: 'Completed' }
+      ],
+      tech: ['From-Scratch LLM', 'Custom Weights', 'Pure Mathematics', 'Local Training', 'Vercel'],
+      highlights: [
+        'Model architecture and training loop implemented from first principles',
+        'Custom weights trained from scratch — zero pretrained checkpoints',
+        'Math-first derivation of the learning pipeline',
+        'Entire training run performed locally on this PC',
+        'Self-hosted as a live service on Vercel'
+      ]
+    },
+    14: {
+      title: 'FlyWire Connectome → Differential Bot',
+      category: 'Robotics · Connectomics · Neuromorphic',
+      status: 'In Progress',
+      statusClass: 'status-inprogress',
+      imageId: 'proj14Img',
+      description:
+        'An experimental research pipeline that takes the FlyWire connectome — the complete synaptic wiring diagram of the adult fruit fly brain — and uses its neural circuit structure to drive a differential-drive robot. The work explores how real connectome graphs can be mapped onto locomotion and steering decisions, translating circuit-level neuroscience into motor commands for a two-wheel differential platform.',
+      details: [
+        { label: 'Data Source', value: 'FlyWire adult Drosophila brain connectome' },
+        { label: 'Platform', value: 'Differential-drive robot' },
+        { label: 'Domain', value: 'Connectomics / neuromorphic control' },
+        { label: 'Mapping', value: 'Synaptic graph → motor commands' },
+        { label: 'Focus', value: 'Locomotion & steering from circuit structure' },
+        { label: 'Status', value: 'Experimental — in active research' }
+      ],
+      tech: ['FlyWire Connectome', 'Drosophila Brain', 'Differential Drive', 'Neuromorphic Control'],
+      highlights: [
+        'Wiring a real fruit-fly brain connectome to physical hardware',
+        'Synaptic graph translated into motor-control signals',
+        'Differential-drive steering driven by neural circuit models',
+        'Neuromorphic control research on a live robot platform',
+        'Experimental work, actively iterating'
+      ]
     }
   };
 
